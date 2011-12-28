@@ -1,6 +1,6 @@
 Please see  http://eerolanguage.org for an introduction, history, and community pages.
 
-In addition to source code and issue tracking, here you will find technical info on Eero and supporting tools.
+In addition to source code access and issue tracking, here you will find technical info on Eero and supporting tools.
 
 Eero is currently **beta** software, so it is not recommended for production use. 
 
