@@ -17,7 +17,7 @@
 * No fall-through in switch cases
 * Comma-separated switch case lists
 * Switch case ranges (using an ellipsis)
-* C++ keyword logical operators *and*, or, not,* etc.
+* C++ keyword logical operators *and*, *or*, *not*, etc.
 * Blocks (closures) support, including a compact form
 * The goto statement is illegal
 * Underscores permitted in numeric literals
