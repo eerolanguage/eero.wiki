@@ -1,6 +1,6 @@
 ## Current line highlighting for Xcode 4
 
-This example dynamic library provides current line highlighting for Xcode 4. In other words, the entire line of the insertion point (text cursor) has a special background color, chosen by the user. This makes visually tracking the current insertion point easier; many editors have this feature. Xcode 4 does not currently officially support any type of end-user-defined plugins <sup>[1](/eerolanguage/eero/)</sup>, so the DYLD_INSERT_LIBRARIES environment variable is used. This environment variable allows arbitrary dynamic libraries to be preloaded for any executables run where it is defined. See the manpage for *dyld* for more information.
+This example dynamic library provides current line highlighting for Xcode 4. In other words, the entire line of the insertion point (text cursor) has a special background color, chosen by the user. This makes visually tracking the current insertion point easier; many editors have this feature. Xcode 4 does not currently officially support any type of end-user-defined plugins <sup>[1](#footnote1)</sup>, so the DYLD_INSERT_LIBRARIES environment variable is used. This environment variable allows arbitrary dynamic libraries to be preloaded for any executables run where it is defined. See the manpage for *dyld* for more information.
 
 The source for two versions of the library, one written in Eero, the other in Objective-C, is in the [Eero source repository](https://github.com/eerolanguage/eero/tree/master/examples/Xcode4CurrentLineHighlighter).
 
@@ -36,5 +36,5 @@ Once Xcode is launched, open a source editor window. In the "Editor" menu (main 
 Only tested with Xcode 4.0.2 on Snow Leopard.
 * No binary version of this library will be provided on this site. This type of dynamic library preloading can be a security risk if you don't know what you are loading, so only source code is being made available here.
 
-<sup>1</sup> While there isn't *official* third-party plugin support, see [this](https://github.com/0xced/CLITool-InfoPlist) for an example of how to do it, including for Xcode 4. Thanks to [Cédric Luthi](http://0xced.blogspot.com/).
+<a name="footnote1"></a><sup>1</sup> While there isn't *official* third-party plugin support, see [this](https://github.com/0xced/CLITool-InfoPlist) for an example of how to do it, including for Xcode 4. Thanks to [Cédric Luthi](http://0xced.blogspot.com/).
 
