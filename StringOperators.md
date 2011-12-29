@@ -6,14 +6,14 @@ The source is in the [Eero source repository](https://github.com/eerolanguage/ee
 
 The operators defined in this category are:
 <table>
-<tr><td>Operator</td><td>Purpose</td></tr>
+<tr><td><strong>Operator</strong></td><td><strong>Purpose</strong></td></tr>
 <tr><td>+</td><td>string concatenation</td></tr>
 <tr><td>-</td><td>string by removing substring</td></tr>
-<tr><td>\<</td><td>string comparison (precedes)</td></tr>
+<tr><td>&lt;</td><td>string comparison (precedes)</td></tr>
 <tr><td>></td><td>string comparison (follows)</td></tr>
-<tr><td>\<=</td><td>string comparison (precedes or equals)</td></tr>
+<tr><td>&lt;=</td><td>string comparison (precedes or equals)</td></tr>
 <tr><td>>=</td><td>string comparison (follows or equals)</td></tr>
 <tr><td>[n]</td><td>single-character substring at index n</td></tr>
-<tr><td>\<<</td><td>mutable string append</td></tr>
+<tr><td>&lt;&lt;</td><td>mutable string append</td></tr>
 <tr><td>>></td><td>mutable string prefix</td></tr>
 </table>
