@@ -3,7 +3,7 @@
 * Terminating semicolons are optional
 * Python-like indentation rules instead of curly braces
 * Parentheses around conditional constructs are optional
-* *\<object>* &nbsp;*\<selector>* and *\<class>* &nbsp;*\<selector>* used for basic message passing (no brackets)
+* *\<object>* *\<selector>* and *\<class>* *\<selector>* used for basic message passing (no brackets)
 * NSString literals use single-quotes instead of @""
 * Simpler method declarations and definitions
 * Objects are always pointers (no asterisk after type-name needed for object variables)
