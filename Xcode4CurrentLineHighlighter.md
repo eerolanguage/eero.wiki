@@ -1,4 +1,4 @@
-Current line highlighting for Xcode 4
+## Current line highlighting for Xcode 4
 
 This example dynamic library provides current line highlighting for Xcode 4. In other words, the entire line of the insertion point (text cursor) has a special background color, chosen by the user. This makes visually tracking the current insertion point easier; many editors have this feature. Xcode 4 does not currently officially support any type of end-user-defined plugins <sup>[1](/eerolanguage/eero/)</sup>, so the DYLD_INSERT_LIBRARIES environment variable is used. This environment variable allows arbitrary dynamic libraries to be preloaded for any executables run where it is defined. See the manpage for *dyld* for more information.
 
@@ -11,6 +11,7 @@ To build the Eero version (using the Eero patched version of clang, of course):
 To build the Objective-C version, you can use either clang or gcc, and use either the Xcode project or the command line:
 
     $  clang -Wall -O0 -g -fobjc-gc -dynamiclib -o CurrentLineHighlighter.dylib XCodeCurrentLineHighlighter.m -framework Cocoa
+
 or
 
     $  gcc -Wall -O0 -g -fobjc-gc -dynamiclib -o CurrentLineHighlighter.dylib XCodeCurrentLineHighlighter.m -framework Cocoa
