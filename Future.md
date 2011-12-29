@@ -1,4 +1,3 @@
-
 == Ideas for future changes (in no particular order) ==
 
  * More overloadable operators (possibly ~~<<, >>,~~ +=, *=, !^, etc.) <font color="green">-->'<<' and '>>' implemented</font>
@@ -25,10 +24,10 @@
  * ~~Possible use of colon as "message pass" operator, removing use of backslash for chaining~~  <font color="green">--> IMPLEMENTED</font>
  * ~~Accept ".." as an ellipsis (same as "...")~~ <font color="green">--> IMPLEMENTED</font>
  * ~~NSRange additions~~ <font color="green">--> IMPLEMENTED</font>
-  * ~~''for'' loop support for NSRange variables~~
+  * ~~*for* loop support for NSRange variables~~
   * ~~Implicit NSRange creation with "0 .. 9" notation~~
   * ~~[] accessor with NSRange subscript~~
  * ~~Allow shorter blocks~~ <font color="green">--> IMPLEMENTED</font>
- * ~~Blocks with function-like definitions?, e.g. ''int add(int x, int y) = ...'' (essentially nested functions) ...~~ <font color="green">--> IMPLEMENTED</font>
+ * ~~Blocks with function-like definitions?, e.g. `int add(int x, int y) = ...` (essentially nested functions) ...~~ <font color="green">--> IMPLEMENTED</font>
  * ~~Method optional parameters ~~ <font color="green">--> IMPLEMENTED</font>
- * ''switch/case'' for non-integers (at least objects)
+ * *switch/case* for non-integers (at least objects)
