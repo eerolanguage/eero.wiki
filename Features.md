@@ -3,7 +3,7 @@
 * Terminating semicolons are optional
 * Python-like indentation rules instead of curly braces
 * Parentheses around conditional constructs are optional
-* *<object> <selector>* and *<class> <selector>* used for basic message passing (no brackets)
+* `<object> <selector>` and `<class> <selector>` used for basic message passing (no brackets)
 * NSString literals use single-quotes instead of @""
 * Simpler method declarations and definitions
 * Objects are always pointers (no asterisk after type-name needed for object variables)
@@ -29,7 +29,7 @@
 * Terminating nil automatically inserted for method calls with variadic arguments
 * Operator overloading
 * A new operator for object instantiation and message passing with assignment: “:=”
-* Strict enumerated types (type safe; overloadable; iteration using for-in loops; with first, last, and length attributes; easy conversion to strings)
+* Strict enumerated types (type safe; overloadable; iteration using *for-in* loops; with *first*, *last*, and *length* attributes; easy conversion to strings)
 * "[]" subscript operator for arrays, dictionaries, and KVC
 * C-style casts between primitive data types (numeric and C char strings) and Objective-C objects
 * Optional method parameters
