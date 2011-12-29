@@ -29,5 +29,5 @@
   * ~~[] accessor with NSRange subscript~~
  * ~~Allow shorter blocks~~ <font color="green">--> IMPLEMENTED</font>
  * ~~Blocks with function-like definitions?, e.g. `int add(int x, int y) = ...` (essentially nested functions) ...~~ <font color="green">--> IMPLEMENTED</font>
- * ~~Method optional parameters ~~ <font color="green">--> IMPLEMENTED</font>
+ * ~~Method optional parameters~~ <font color="green">--> IMPLEMENTED</font>
  * *switch/case* for non-integers (at least objects)
