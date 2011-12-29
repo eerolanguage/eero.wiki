@@ -1,4 +1,4 @@
-== Ideas for future changes (in no particular order) ==
+## Ideas for future changes (in no particular order)
 
  * More overloadable operators (possibly ~~<<, >>,~~ +=, *=, !^, etc.) <font color="green">-->'<<' and '>>' implemented</font>
  * Method aliases
