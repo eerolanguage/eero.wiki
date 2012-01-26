@@ -31,3 +31,4 @@
  * ~~Blocks with function-like definitions?, e.g. `int add(int x, int y) = ...` (essentially nested functions) ...~~ <font color="green">--> IMPLEMENTED</font>
  * ~~Method optional parameters~~ <font color="green">--> IMPLEMENTED</font>
  * *switch/case* for non-integers (at least objects)
+ * Should compact blocks use colon instead of vert bar? `id xyblock = ^(int x, int y : return x + y)` instead of `id xyblock = ^(int x, int y | return x + y)`
