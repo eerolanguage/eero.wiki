@@ -32,3 +32,4 @@
  * ~~Method optional parameters~~ <font color="green">--> IMPLEMENTED</font>
  * *switch/case* for non-integers (at least objects)
  * Should compact blocks use colon instead of vert bar? `id xyblock = ^(int x, int y : return x + y)` instead of `id xyblock = ^(int x, int y | return x + y)`
+ * `using prefix XX` instead of `typedef XX.. ..` -- and include all symbols, not just types
