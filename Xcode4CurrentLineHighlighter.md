@@ -1,5 +1,8 @@
-## Current line highlighting for Xcode 4
 
+###_NOTE!_
+_**If you're just looking for a current line highlighter for Xcode, please go to <a href="https://github.com/davekeck/Xcode-4-Fixins">Xcode-4-Fixins</a>. There you'll find a current version of this code, in plugin form, as well as more useful plugins.**_
+<br />
+## Current line highlighting for Xcode 4
 This example dynamic library provides current line highlighting for Xcode 4. In other words, the entire line of the insertion point (text cursor) has a special background color, chosen by the user. This makes visually tracking the current insertion point easier; many editors have this feature. Xcode 4 does not currently officially support any type of end-user-defined plugins <sup>[1](#footnote1)</sup>, so the DYLD_INSERT_LIBRARIES environment variable is used. This environment variable allows arbitrary dynamic libraries to be preloaded for any executables run where it is defined. See the manpage for *dyld* for more information.
 
 The source for two versions of the library, one written in Eero, the other in Objective-C, is in the [Eero source repository](https://github.com/eerolanguage/eero/tree/master/examples/Xcode4CurrentLineHighlighter).
