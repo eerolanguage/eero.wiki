@@ -11,4 +11,5 @@ Semicolons serve the same general purpose in Eero as they do in C/Objective-C. T
 Off-side rule
 -------------
 
-Like Python [(and various other languages)](http://en.wikipedia.org/wiki/Off-side_rule), Eero 
+Like Python [(and various other languages)](http://en.wikipedia.org/wiki/Off-side_rule), Eero adheres to the off-side rule for block scope. The level of indentation is not dictated by the compiler, but must remain consistent for consecutive lines in a particular block. The mechanism supplants the use of curly braces as block delimiters.
+
