@@ -46,3 +46,21 @@ In Eero, _goto_ is still a recognized keyword but its use is forbidden and will 
 
 _Motivation_: safety
 
+Declarations
+------------
+
+### Local type inference
+
+Local variables can be declared and initialized using the Eero-specific **```:=```** operator. For example, the following code declares an integer initialized with a value:
+```c++
+i := 100
+```
+Variables can still be declared using explicit types in the standard C/Objective-C way:
+```c++
+int i = 100
+```
+
+_Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself), safety (avoids temptation to use types like _id_)
+
+
+
