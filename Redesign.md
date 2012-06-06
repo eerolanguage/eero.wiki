@@ -55,6 +55,10 @@ Local variables can be declared and initialized using the Eero-specific **```:=`
 ```c++
 i := 100
 ```
+The _const_ specifier also works with this operator:
+```c++
+const name := "Danielle"
+```
 Variables can still be declared using explicit types in the standard C/Objective-C way:
 ```c++
 int i = 100
