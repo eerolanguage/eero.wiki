@@ -10,19 +10,19 @@ General code structure
 
 Semicolons serve the same general purpose in Eero as they do in C/Objective-C. That is, they terminate and separate statements and declarations. However, in Eero, they are in most cases optional. Much like Python and Ruby, newlines are relevant in that statements generally end with them, but the parser will handle unambiguous statement continuations onto subsequent lines. Things like dangling commas or arithmetic operators are obvious examples, but the parser handles other situations as well.
 
-_Motiviation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
+_Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
 ### Off-side rule
 
 Like Python (and various other languages), Eero adheres to the [off-side](http://en.wikipedia.org/wiki/Off-side_rule) rule for block scope. The level of indentation is not dictated by the compiler, but must remain consistent for consecutive lines in a particular block. This mechanism completely supplants the use of curly braces as block delimiters.
 
-_Motiviation_: readability, safety, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself), [WYSIWYG](http://en.wikipedia.org/wiki/Wysiwyg)
+_Motivation_: readability, safety, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself), [WYSIWYG](http://en.wikipedia.org/wiki/Wysiwyg)
 
 ### Optional parentheses around conditions
 
 The first level of parentheses around conditional expressions is not required in Eero. This applies to _if_, _for_, _while_, _switch_, _catch_, etc..
 
-_Motiviation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
+_Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
 
 Keywords
@@ -32,17 +32,17 @@ Keywords
 
 Objective-C keywords are recognized as regular language keywords, and do not require an '@' character preceding them.
 
-_Motiviation_: readability
+_Motivation_: readability
 
 ### Logical and bitwise operators _and_, _or_, _not_, etc.
 
 Eero recognizes the alternative logical and bitwise operators introduced in C++ (they are also available to standard C through inclusion of header iso646.h, introduced to the C90 standard in 1995).
 
-_Motiviation_: readability
+_Motivation_: readability
 
 ### The goto statement is illegal
 
 In Eero, _goto_ is still a recognized keyword but its use is forbidden and will result in a compilation error.
 
-_Motiviation_: safety
+_Motivation_: safety
 
