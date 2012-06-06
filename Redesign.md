@@ -66,5 +66,8 @@ int i = 100
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself), safety (reduces temptation to use types like _id_)
 
+Namespaces
+----------
 
+Neither C nor Objective-C support namespaces, instead relying on unique prefixes. Eero provides a backward-compatible
 
