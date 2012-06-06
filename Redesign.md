@@ -6,24 +6,9 @@ Language Features
 Optional semicolons
 -------------------
 
-Semicolons serve the same general purpose in Eero as they do in C/Objective-C. That is, they terminate and separate statements and declarations. However, in Eero, they are in most cases optional.
+Semicolons serve the same general purpose in Eero as they do in C/Objective-C. That is, they terminate and separate statements and declarations. However, in Eero, they are in most cases optional. Much like Python and Ruby, newlines are relevant in that statements generally end with them, but the parser will handle unambiguous statement continuations onto subsequent lines. Things like dangling commas or arithmetic operators are obvious examples, but the parser handles other situations as well.
 
-* *Objective-C:*
-```c++
-int count = 0;
-while (count < 100) {
-    something = false;
-    count++;
-    i++; j++;
-}
-```
+Off-side rule
+-------------
 
-* *Eero:*
-```c++
-int count = 0
-while ( count < 100 ) {
-    something = false
-    count++
-    i++; j++
-}
-```
+Like Python [(and various other languages)](http://en.wikipedia.org/wiki/Off-side_rule), Eero 
