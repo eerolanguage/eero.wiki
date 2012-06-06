@@ -8,8 +8,8 @@ Optional semicolons
 
 Semicolons serve the same general purpose in Eero as they do in C/Objective-C. That is, they terminate and separate statements and declarations. However, in Eero, they are in most cases optional.
 
-*Objective-C:*
-```Smalltalk
+* *Objective-C:*
+```c++
 int count = 0;
 while (count < 100) {
     something = false;
@@ -19,7 +19,7 @@ while (count < 100) {
 ```
 
 * *Eero:*
-```
+```c++
 int count = 0
 while ( count < 100 ) {
     something = false
