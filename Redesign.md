@@ -116,3 +116,60 @@ mydict['a'] = 'A'
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
+### Selector and protocol literals
+
+While the *selector* compiler directive can still be used, Eero recognizes selector literals enclosed in vertical bars:
+
+```
+mysel := |stringByAppendingString:|
+```
+
+Protocol literals are enclosed in angle brackets:
+
+```
+myproto := <Coding>
+```
+
+These can of course be used directly as arguments to methods with selector or protocol parameters (e.g., *performSelector:*, or *conformsToProtocol:*).
+
+_Motivation_: readability
+
+### NSRange literals (and expressions) using '..' or '...'
+
+Range literals can be created with integer values (or variables) separated by an ellipsis, which expresses an (inclusive) sequence stored as an NSRange struct. For example:
+
+```
+myrange := 0 .. 10  // the equivalent of NSMakeRange( 0, 11 ) or (NSRange){ 0, 11 }
+```
+
+Note that Eero interprets both two and three consecutive periods as an ellipsis.
+
+_Motivation_: readability
+
+### Variable definitions using type inference and *nil* or *Nil* 
+
+Inferred variable types are of type *id* or *Class* if used with a *nil* or *Nil*, respectively:
+
+```objc
+myobject := nil  // is of type id
+myclass := Nil   // is of type Class
+```
+
+_Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
+
+### Underscores permitted in numeric literals
+
+Underscores can appear within numeric literals in order to improve readability. The underscores are ignored by the compiler, and do not modify the value in any way. They cannot be the first or last character of the literal. Some examples:
+
+```
+const TimeInMilliseconds := 30_000  // 30 seconds
+const long int MinimumBalanceInCents = 100_00  // 100 dollars
+const RGBASolidWhite := 0x_FF_FF_FF_FF
+const long double Pi = 3.141_592_653_589
+```
+
+_Motivation_: readability
+
+
+
+
