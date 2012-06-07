@@ -87,4 +87,32 @@ int i = 100
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself), safety (reduces temptation to use types like _id_)
 
+### NSString literals using single quotes
+
+In Eero, Objective-C/Foundation string literals are enclosed in single quotes, with no preceding '@' symbol:
+
+```
+mynsstring := 'Hello, world'
+```
+
+_Motivation_: readability
+
+### Array and dictionary literals: no '@' needed, mutable forms
+
+As in Objective-C, array and dictionary literals can be expressed with square and curly brackets, respectively. However, no '@' symbol is needed:
+
+```
+myarray := ['a', 'b', 'c']
+
+mydict := { 'a' : 'A', 'b' : 'B', 'c', 'C' }
+```
+
+Non-empty array and dictionary literals are immutable. However, unlike Objective-C, empty literals are mutable, allowing:
+
+```
+mydict : = {}
+mydict['a'] = 'A'
+```
+
+_Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
