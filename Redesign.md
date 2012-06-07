@@ -22,6 +22,11 @@ _Motivation_: readability, safety, [DRY](http://en.wikipedia.org/wiki/Don%27t_re
 
 The first level of parentheses around conditional expressions is not required in Eero. This applies to _if_, _for_, _while_, _switch_, _catch_, etc..
 
+```objc
+if ready == YES
+   counter++
+```
+
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
 
@@ -32,11 +37,20 @@ Keywords
 
 Objective-C keywords are recognized as regular language keywords, and do not require an '@' character preceding them.
 
+```pascal
+interface MyClass : NSObject
+end
+```
 _Motivation_: readability
 
 ### Logical and bitwise operators _and_, _or_, _not_, etc.
 
 Eero recognizes the alternative logical and bitwise operators introduced in C++ (they are also available to standard C through inclusion of header iso646.h, introduced to the C90 standard in 1995).
+
+```python
+if ready and initialized
+   counter++
+```
 
 _Motivation_: readability
 
