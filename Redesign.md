@@ -46,8 +46,29 @@ In Eero, _goto_ is still a recognized keyword but its use is forbidden and will 
 
 _Motivation_: safety
 
-Declarations
-------------
+Namespaces
+----------
+
+Neither C nor Objective-C support namespaces, instead relying on unique prefixes to prevent symbol collisions. Eero provides a backward-compatible way of obtaining some of the readability benefits of namespaces.
+
+### Built-in symbol search on names with the "NS" prefix
+
+When looking to resolve symbol names, the Eero compiler first checks the name as-is, and if not found, tries again with the "NS" prefix. Types, functions, non-macro constants, etc. -- used throughout the Foundation and Cocoa frameworks -- can be used without this prefix. For example, anywhere a class name is used, "String" can be used instead of "NSString".
+
+_Motivation_: readability
+
+### User-defined prefix namespaces
+
+In addition to the built-in "NS" prefix, users can declare their own prefixes to be applied to any scope (file, method, function, etc.). This is done through the *using* *prefix* declaration. For example, to find symbol names without providing an explicit "AB" prefix (from the AddressBook framework), the following is used:
+
+```c++
+using prefix AB
+```
+
+_Motivation_: readability
+
+Variables and literals
+----------------------
 
 ### Local type inference
 
@@ -66,8 +87,4 @@ int i = 100
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself), safety (reduces temptation to use types like _id_)
 
-Namespaces
-----------
-
-Neither C nor Objective-C support namespaces, instead relying on unique prefixes. Eero provides a backward-compatible
 
