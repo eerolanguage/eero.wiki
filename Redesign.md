@@ -29,6 +29,18 @@ if ready == YES
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
+### Message passing without square brackets
+
+Sending messages to objects or classes (method calls) is done without square brackets. Instead, parameters are separated from one another using commas. Furthermore, message passing expressions can be grouped with parentheses, just like any other expressions.
+
+```
+myarray replaceObjectAtIndex: 0, withObject: myobject
+
+myarray replaceObjectAtIndex: 1, 
+                  withObject: (myobject description)
+```
+
+_Motivation_: readability
 
 Keywords
 --------
