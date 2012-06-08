@@ -114,16 +114,16 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 
 ### Local type inference
 
-Local variables can be declared and initialized using the Eero-specific **```:=```** operator. For example, the following code declares an NSString initialized with a literal:
+Local variables can be declared and initialized using the Eero-specific **```:=```** operator. For example, the following code declares an integer initialized with a value:
 
-```python
-name := 'Danielle'
+```c++
+i := 100
 ```
 
 The _const_ specifier also works with this operator:
 
 ```c++
-const i := 100
+const name := "Danielle"
 ```
 Variables can still be declared using explicit types in the standard C/Objective-C way:
 
