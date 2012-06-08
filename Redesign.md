@@ -102,7 +102,7 @@ _Motivation_: readability
 Variables and literals
 ----------------------
 
-### Objects are always pointers
+### Object declarations are assumed to be pointers
 
 Since Objective-C objects are always references (pointers to objects), it is never valid to define object variables as anything but pointers. Eero treats all declarations of a class type as a pointer to that type implicitly, instead of issuing an error. This means that an associated asterisk is not needed.
 
@@ -216,6 +216,36 @@ const long double Pi = 3.141_592_653_589
 
 _Motivation_: readability
 
+Classes
+-------
 
+### Method parameter type names are not enclosed in parentheses
 
+Method parameter types are not surrounded by parentheses. Instead, like their message sending counterparts, parameters are separated by commas.
+
+```objc
+ initWithBytes: const void* bytes,
+        length: UInteger length,
+      encoding: StringEncoding encoding
+```
+
+_Motivation_: readability
+
+### Method parameters have default variable names
+
+If omitted, method argument variable names have defaults derived from their selector names. They are determined by the following rules, listed by most to least commonly encountered:
+
+* If the method or parameter name contains words separated by camel case, then the last word (scanning left to right), converted entirely to lowercase, is used. For example, method name "initWithString" results in variable name "string."
+* The first camel case word containing two consecutive uppercase characters encountered (scanning left to right) is used, along with all subsequent words; no character cases are modified. For example, method name "initWithUTF8String" results in variable name "UTF8String."
+
+* If no uppercase characters are encountered, the entire method or parameter name is used. For example, parameter name "encoding" results in variable name "encoding."
+If the first character in the method or parameter name is uppercase, the entire name is used. For example, method name "CreateNewString" results in variable name "CreateNewString
+
+```objc
+ initWithBytes: const void*,
+        length: UInteger,
+      encoding: StringEncoding
+```
+
+_Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
