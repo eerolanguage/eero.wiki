@@ -249,3 +249,30 @@ If the first character in the method or parameter name is uppercase, the entire 
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
+### Method return type specified by trailing *return*, *void* by default if omitted
+
+To specify a return type, a comma followed by the *return* keyword and a type is used. Unlike Objective-C, if unspecified, there is no return value for the method (this does not affect Foundation, Cocoa, or any other legacy headers imported by the module).
+
+```objc
+ initWithBytes: const void*,
+        length: UInteger,
+      encoding: StringEncoding,
+         return id
+```
+
+_Motivation_: readability, [WYSIWYG](http://en.wikipedia.org/wiki/Wysiwyg)
+
+### Methods are instance methods by default
+
+Like standard Objective-C, whether a method is an instance or class method is determined by a preceding '-' or '+', respectively. However, the '-' is optional for Eero.
+
+```objc
+interface MyStringClass : Object
+  + stringWithUTF8String: const char*, return instancetype
+  initWithCString: const char*, encoding: StringEncoding, return instancetype
+  initWithString: String, return instancetype
+end
+```
+
+_Motivation_: readability (via sane defaults)
+
