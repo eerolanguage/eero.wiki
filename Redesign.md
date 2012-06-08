@@ -308,7 +308,7 @@ An added advantage is that the user of the interface should not generally know (
 
 Because of this separation of interface and implementation, and like properties’ *synthesize*, this convenience notation is not required; the individual methods can be constructed manually:
 
-```python
+```objc
 implementation MyClass
   openFile: String, withPermissions: String, return FileHandle
       ...
@@ -321,7 +321,7 @@ The same holds for interfaces with discrete method declarations and correspondin
 
 Optional parameters are restricted to the second and subsequent items. However, required and optional parameters may be alternated (thanks to named parameters, there are no C++-like restrictions in this regard):
 
-```python
+```objc
 interface MyClass : Object
   openFile: String, [withPermissions: String], seekToEnd: BOOL, [closeAfterReading: BOOL], return FileHandle
 end
