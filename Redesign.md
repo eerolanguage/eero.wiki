@@ -147,16 +147,15 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 While the *selector* compiler directive can still be used, Eero recognizes selector literals enclosed in vertical bars:
 
 ```
-mysel := |stringByAppendingString:|
+myobject performSelector: | applicationReady:|, withObject: nil, afterDelay: 0
 ```
 
 Protocol literals are enclosed in angle brackets:
 
 ```
-myproto := <Coding>
+if myobject conformsToProtocol: <Coding>
+   ...
 ```
-
-These can of course be used directly as arguments to methods with selector or protocol parameters (e.g., *performSelector:*, or *conformsToProtocol:*).
 
 _Motivation_: readability
 
