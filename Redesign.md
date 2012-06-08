@@ -33,7 +33,7 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 
 Sending messages to objects or classes (method calls) is done without square brackets. Instead, parameters are separated from one another using commas. Furthermore, message passing expressions can be grouped with parentheses, just like any other expressions.
 
-```
+```objc
 myarray replaceObjectAtIndex: 0, withObject: myobject
 
 myarray replaceObjectAtIndex: 1, 
@@ -81,14 +81,20 @@ Neither C nor Objective-C support namespaces, instead relying on unique prefixes
 
 When looking to resolve symbol names, the Eero compiler first checks the name as-is, and if not found, tries again with the "NS" prefix. Types, functions, non-macro constants, etc. -- used throughout the Foundation and Cocoa frameworks -- can be used without this prefix. For example, anywhere a class name is used, "String" can be used instead of "NSString".
 
+```objc
+id mystring = String stringWithUTF8String: "Hello, World"
+```
+
 _Motivation_: readability
 
 ### User-defined prefix namespaces
 
 In addition to the built-in "NS" prefix, users can declare their own prefixes to be applied to any scope (file, method, function, etc.). This is done through the *using* *prefix* declaration. For example, to find symbol names without providing an explicit "AB" prefix (from the AddressBook framework), the following is used:
 
-```c++
+```objc
 using prefix AB
+...
+id theAddressBook = AddressBook sharedAddressBook 
 ```
 
 _Motivation_: readability
@@ -96,22 +102,37 @@ _Motivation_: readability
 Variables and literals
 ----------------------
 
+### Objects are always pointers
+
+Since Objective-C objects are always references (pointers to objects), it is never valid to define object variables as anything but pointers. Eero treats all declarations of a class type as a pointer to that type implicitly, instead of issuing an error. This means that an associated asterisk is not needed.
+
+```objc
+NSString mystring = myobject description
+```
+
+_Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
+
 ### Local type inference
 
-Local variables can be declared and initialized using the Eero-specific **```:=```** operator. For example, the following code declares an integer initialized with a value:
-```c++
-i := 100
+Local variables can be declared and initialized using the Eero-specific **```:=```** operator. For example, the following code declares an NSString initialized with a literal:
+
+```python
+name := 'Danielle'
 ```
+
 The _const_ specifier also works with this operator:
+
 ```c++
-const name := "Danielle"
+const i := 100
 ```
 Variables can still be declared using explicit types in the standard C/Objective-C way:
+
 ```c++
 int i = 100
 ```
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself), safety (reduces temptation to use types like _id_)
+
 
 ### NSString literals using single quotes
 
@@ -146,13 +167,13 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 
 While the *selector* compiler directive can still be used, Eero recognizes selector literals enclosed in vertical bars:
 
-```
+```objc
 myobject performSelector: |applicationReady:|, withObject: nil, afterDelay: 0
 ```
 
 Protocol literals are enclosed in angle brackets:
 
-```
+```objc
 if myobject conformsToProtocol: <Coding>
    ...
 ```
@@ -163,7 +184,7 @@ _Motivation_: readability
 
 Range literals can be created with integer values (or variables) separated by an ellipsis, which expresses an (inclusive) sequence stored as an NSRange struct. For example:
 
-```
+```objc
 myrange := 0 .. 10  // the equivalent of NSMakeRange( 0, 11 ) or (NSRange){ 0, 11 }
 ```
 
