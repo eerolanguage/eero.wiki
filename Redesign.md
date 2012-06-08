@@ -266,7 +266,7 @@ _Motivation_: readability, [WYSIWYG](http://en.wikipedia.org/wiki/Wysiwyg)
 
 Like standard Objective-C, whether a method is an instance or class method is determined by a preceding '-' or '+', respectively. However, the '-' is optional for Eero.
 
-```objc
+```c++
 interface MyStringClass : Object
   + stringWithUTF8String: const char*, return instancetype
   initWithCString: const char*, encoding: StringEncoding, return instancetype
@@ -275,4 +275,59 @@ end
 ```
 
 _Motivation_: readability (via sane defaults)
+
+### Optional parameters and default arguments
+
+Eero supports a shorthand notation for optional method parameters and default arguments. The Objective-C way of doing this — defining a set of methods, some of which omit parameters — is still possible and can be mixed freely with this notation.
+
+There are two distinct parts to the process: flagging the parameters in the interface/protocol as optional, and specifying default values in the implementation.
+
+For the interface, optional parameters are enclosed in square brackets (following a common technical documentation convention):
+
+```c++
+interface MyClass : Object
+  openFile String, [withPermissions: String], return FileHandle
+end
+```
+
+For the implementation, the default values of the optional parameters are assigned using an '=' (equal) after the type or variable name, followed by the default assignment expression:
+
+```python
+implementation MyClass
+  openFile: String, withPermissions: String = 'r', return FileHandle
+    handle = nil
+    if permissions == 'r'
+        handle = FileHandle fileHandleForReadingAtPath: file
+    if permissions == 'w' or permissions == 'rw'
+        handle = FileHandle fileHandleForWritingAtPath: file
+    return handle
+end
+```
+
+An added advantage is that the user of the interface should not generally know (or care about) what the default value is; it is an implementation detail.
+
+Because of this separation of interface and implementation, and like properties’ *synthesize*, this convenience notation is not required; the individual methods can be constructed manually:
+
+```python
+implementation MyClass
+  openFile: String, withPermissions: String, return FileHandle
+      ...
+  openFile: String, return FileHandle
+      ...
+end
+```
+
+The same holds for interfaces with discrete method declarations and corresponding implementations using the assignment notation. Thus even standard Objective-C interfaces and protocols can benefit.
+
+Optional parameters are restricted to the second and subsequent items. However, required and optional parameters may be alternated (thanks to named parameters, there are no C++-like restrictions in this regard):
+
+```python
+interface MyClass : Object
+  openFile: String, [withPermissions: String], seekToEnd: BOOL, [closeAfterReading: BOOL], return FileHandle
+end
+```
+
+Like all other Eero features, this does not introduce any binary breaks. This is just syntactic sugar that generates simple boiler-plate methods “under the hood.”
+
+_Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
