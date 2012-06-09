@@ -292,17 +292,19 @@ end
 
 For the implementation, the default values of the optional parameters are assigned using an '=' (equal) after the type or variable name, followed by the default assignment expression:
 
-```python
-implementation MyClass
-   openFile: String, withPermissions: String = 'r', return FileHandle
-      handle := nil
-      if permissions == 'r'
+<div class="highlight">
+<pre>
+<strong>implementation</strong> MyClass
+   openFile: String, withPermissions: String = <span class="s">'r'</span>, <strong>return</strong> FileHandle
+      handle := <span class="nb">nil</span>
+      <strong>if</strong> permissions == <span class="s">'r'</span>
          handle = FileHandle fileHandleForReadingAtPath: file
-      else if permissions == 'w' or permissions == 'rw'
+      <strong>else if</strong> permissions == <span class="s">'w'</span> <strong>or</strong> permissions == <span class="s">'rw'</span>
          handle = FileHandle fileHandleForWritingAtPath: file
-      return handle
-end
-```
+      <strong>return</strong> handle
+<strong>end</strong>
+</pre>
+</div>
 
 An added advantage is that the user of the interface should not generally know (or care about) what the default value is; it is an implementation detail.
 
