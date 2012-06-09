@@ -340,7 +340,7 @@ A default return expression can be specified for a method definition by providin
 openFile: String, withPermissions: String, return FileHandle = nil
    if permissions == 'r'
       return FileHandle fileHandleForReadingAtPath: file
-   if permissions == 'w' or permissions == 'rw'
+   else if permissions == 'w' or permissions == 'rw'
       return = FileHandle fileHandleForWritingAtPath: file
 ```
 
@@ -388,4 +388,67 @@ end
 ```
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
+
+Object operators
+----------------
+
+Eero supports a limited set of common operators for Objective-C objects. All operands involved must be objects. The operators are in fact aliases for certain methods. However, the operators follow the same precedence rules as their primitive data type counterparts.
+
+### Built-in equality and inequality comparison operators
+
+The comparison operator '==' (equals) and '!=' (not equal) for all objects map to the *isEqual* method (result negated for '!='). This replaces the low-level address comparison used in standard Objective-C for two objects. This allows valid comparisons of the form:
+
+```python
+mystring := MutableString new
+mystring appendString: 'Hello, World'
+
+if mystring == 'Hello, World'
+   // gets here, since above condition is true
+```
+
+Explicit address comparisons can still be performed by casting both operands to *void** types.
+
+_Motivation_: readability, [WYSIWYG](http://en.wikipedia.org/wiki/Wysiwyg)
+
+### Built-in '+' (binary version) and '<<' operators
+
+Objects of classes or protocols that respond to the *stringByAppendingString* method (mainly NSString and its subclasses) will be sent that message when the '+' (plus) binary operator is used:
+
+```python
+helloString := 'Hello'
+worldString := 'World'
+
+helloWorldString := helloString + ', ' + worldString
+```
+
+Objects of classes or protocols that respond to the *appendString* method (mainly NSMutableString) will be sent that message when the '<<' binary operator is used:
+
+```python
+mystring := ''
+mystring << 'Hello, World'
+```
+
+_Motivation_: readability
+
+### Binary operators
+
+The following chart shows the supported object binary operators and resulting methods. In the cases of '+' and '<<', defining these methods for a particular class overrides the built-in versions.
+
+<table>
+<tr><td>Operator</td><td>Method name</td><td>Notes</td></tr>
+<tr><td>+</td><td>plus</td><td>includes support for +=</td></tr>
+<tr><td>-</td><td>minus</td><td>includes support for -=</td></tr>	
+<tr><td>*</td><td>multipliedBy</td><td>includes support for *=</td></tr>	
+<tr><td>/</td><td>dividedBy</td><td>includes support for /=</td></tr>	
+<tr><td>&lt;</td><td>isLess</td><td></td></tr>	
+<tr><td>&gt;</td><td>isGreater</td><td></td></tr>	
+<tr><td>&lt;=</td><td>isGreater</td><td>result is !(left isGreater: right)</td></tr>	
+<tr><td>&gt;=</td><td>isLess</td><td>result is !(left isLess: right)</td></tr>	
+</table>
+
+_Motivation_: readability
+
+
+### Array subscript operators
+
 
