@@ -295,10 +295,10 @@ For the implementation, the default values of the optional parameters are assign
 ```python
 implementation MyClass
    openFile: String, withPermissions: String = 'r', return FileHandle
-      handle = nil
+      handle := nil
       if permissions == 'r'
          handle = FileHandle fileHandleForReadingAtPath: file
-      if permissions == 'w' or permissions == 'rw'
+      else if permissions == 'w' or permissions == 'rw'
          handle = FileHandle fileHandleForWritingAtPath: file
       return handle
 end
