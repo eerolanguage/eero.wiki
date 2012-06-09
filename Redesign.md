@@ -268,9 +268,9 @@ Like standard Objective-C, whether a method is an instance or class method is de
 
 ```c++
 interface MyStringClass : Object
-  + stringWithUTF8String: const char*, return instancetype
-  initWithCString: const char*, encoding: StringEncoding, return instancetype
-  initWithString: String, return instancetype
+   + stringWithUTF8String: const char*, return instancetype
+   initWithCString: const char*, encoding: StringEncoding, return instancetype
+   initWithString: String, return instancetype
 end
 ```
 
@@ -286,7 +286,7 @@ For the interface, optional parameters are enclosed in square brackets (followin
 
 ```c++
 interface MyClass : Object
-  openFile String, [withPermissions: String], return FileHandle
+   openFile String, [withPermissions: String], return FileHandle
 end
 ```
 
@@ -294,13 +294,13 @@ For the implementation, the default values of the optional parameters are assign
 
 ```python
 implementation MyClass
-  openFile: String, withPermissions: String = 'r', return FileHandle
-    handle = nil
-    if permissions == 'r'
-        handle = FileHandle fileHandleForReadingAtPath: file
-    if permissions == 'w' or permissions == 'rw'
-        handle = FileHandle fileHandleForWritingAtPath: file
-    return handle
+   openFile: String, withPermissions: String = 'r', return FileHandle
+      handle = nil
+      if permissions == 'r'
+         handle = FileHandle fileHandleForReadingAtPath: file
+      if permissions == 'w' or permissions == 'rw'
+         handle = FileHandle fileHandleForWritingAtPath: file
+      return handle
 end
 ```
 
@@ -310,9 +310,9 @@ Because of this separation of interface and implementation, and like properties�
 
 ```objc
 implementation MyClass
-  openFile: String, withPermissions: String, return FileHandle
+   openFile: String, withPermissions: String, return FileHandle
       ...
-  openFile: String, return FileHandle
+   openFile: String, return FileHandle
       ...
 end
 ```
@@ -323,11 +323,69 @@ Optional parameters are restricted to the second and subsequent items. However, 
 
 ```objc
 interface MyClass : Object
-  openFile: String, [withPermissions: String], seekToEnd: BOOL, [closeAfterReading: BOOL], return FileHandle
+   openFile: String, [withPermissions: String], seekToEnd: BOOL, [closeAfterReading: BOOL], return FileHandle
 end
 ```
 
 Like all other Eero features, this does not introduce any binary breaks. This is just syntactic sugar that generates simple boiler-plate methods “under the hood.”
+
+_Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
+
+### Default return expression
+
+A default return expression can be specified for a method definition by providing an '=' (equal) after the return type, followed by an expression:
+
+
+```
+openFile: String, withPermissions: String, return FileHandle = nil
+   if permissions == 'r'
+      return FileHandle fileHandleForReadingAtPath: file
+   if permissions == 'w' or permissions == 'rw'
+      return = FileHandle fileHandleForWritingAtPath: file
+```
+
+If no *return* statement is encountered in the method body, the method will return the value of this expression. This also allows compact method definitions for a getter-like or stubbed methods:
+
+```python
+interface MyClass: Object
+   model, return String = 'G35'
+   serialNumber, return String = 'X344434AABC'
+end
+```
+
+_Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
+
+### No curly braces needed around class member variable declarations
+
+While still requiring placement at the beginning of an interface or implementation, member variables do not require surrounding curly braces:
+
+```objc
+interface MyClass : Object
+   private
+      int counter
+      id delegate
+   model, return String
+   serialNumber, return String
+end
+```
+
+_Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
+
+### Declarations of properties of the same type can be grouped together
+
+A single property specification can be used with a group of declarations. They must follow any member variables.
+
+```objc
+interface MyClass : Object
+   private
+      id delegate
+   property (assign)
+      String name
+      String desc
+   model, return String
+   serialNumber, return String
+end
+```
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
