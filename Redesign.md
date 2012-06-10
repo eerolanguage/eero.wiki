@@ -476,7 +476,16 @@ abcSubarray := myarray[abcRange]
 
 _Motivation_: readability
 
-### Special object casts (boxing and unboxing)
+Special object casts (boxing and unboxing)
+------------------------------------------
+
+**Note:** Although not directly related to these conversions, casting an object variable to a class (without the trailing “*”) simply casts the object to the target class type. This is in line with Eero’s general class name policy:
+
+```c++
+mystring := (String) someObject  // same as "(String*) someObject"
+```
+
+### Converting primitive data types to objects (boxing)
 
 “Casting” a primitive data type to an Objective-C class results in the creation of an object of that type (boxing), implicitly using the appropriate method to do so. For example:
 
@@ -486,7 +495,7 @@ ageAsNumberObject := (Number) age  // same as (Number numberWithUnsignedInt: age
 array := [ (Number) 1.0, (Number) 2.0, (Number) 3.0 ]  // same as (Number numberWithDouble: x)
 ```
 
-This works with any class that implements the appropriate “numberWith<Type>” class methods. 
+This works with any class that implements the appropriate *numberWith&lt;Type&gt;* class methods. 
 
 C-style character strings are also supported, implicitly using class method *stringWithUTF8String*:
 
@@ -495,14 +504,33 @@ const char* helloworld = "Hello, World"
 stringObject := (String) helloworld
 mutableStringObject := (MutableString) helloworld
 ```
-
 There are no implicit conversions from primitive to object.
 
-**Note:** Although not directly related to these conversions, casting an object variable to a class (without the trailing “*”) simply casts the object to the target class type. This is in line with Eero’s general class name policy:
+_Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
+
+### Converting objects to primitive data types (unboxing)
+
+“Casting” an Objective-C object to a primitive data type results in a value extraction, implicitly using the appropriate method to do so:
 
 ```c++
-mystring := (String) someObject  // same as "(String*) someObject"
+age := (unsigned int) ageAsNumberObject
 ```
+
+Methods *intValue*, *unsignedIntValue*, *doubleValue*, etc. are used, as determined by the cast type. These messages are sent to objects of any type, so any class that supports these methods can take advantage of them, not just *NSNumber* and its subclasses. For example, since *NSString* supports *floatValue*, this works:
+
+```python
+pi := (float) '3.14159'
+```
+
+Conversion of *NSString* objects to C strings (technically, UTF8 strings) is also supported, sending message *UTF8String* to the source object:
+
+<div class="highlight">
+<pre>helloworld := (<span class="kt">const char*</span>) <span class="s">'Hello World'</span>
+FILE* file = fopen( (<span class="kt">const char*</span>)fileName, <span class="s">"r"</span> )
+</pre>
+</div>
+
+(Please see [NSString Class Reference](http://developer.apple.com/library/mac/#documentation/Cocoa/Reference/Foundation/Classes/NSString_Class/Reference/NSString.html) for details on memory management of the returned C string).
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
