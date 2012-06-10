@@ -510,7 +510,7 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 
 ### Converting objects to primitive data types (unboxing)
 
-“Casting” an Objective-C object to a primitive data type results in a value extraction, implicitly using the appropriate method to do so:
+“Casting” an Objective-C object to a primitive data type results in a value extraction (unboxing), implicitly using the appropriate method to do so:
 
 ```c++
 age := (unsigned int) ageAsNumberObject
