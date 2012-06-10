@@ -574,9 +574,8 @@ Constructions that look and act like nested functions, but are semantically *con
             *stop = <span class="nb">YES</span>
          <span class="k">else</span>
             obj appendFormat <span class="s">'%u'</span>, idx
-
       strings enumerateObjectsUsingBlock: addPositionSuffix
-      addPositionSuffix = <span class="nb">nil</span>  // generates a compiler error: addPositionSuffix is a const
+      addPositionSuffix = <span class="nb">nil</span>  <span class="c1">// generates a compiler error: addPositionSuffix is a const</span>
 <span class="k">end</span></pre>
 </div>
 
