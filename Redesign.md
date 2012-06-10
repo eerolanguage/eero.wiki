@@ -437,20 +437,41 @@ _Motivation_: readability
 The following chart shows the supported object binary operators and resulting methods. In the cases of '+' and '<<', defining these methods for a particular class overrides the built-in versions.
 
 <table>
-<tr><td>Operator</td><td>Method name</td><td>Notes</td></tr>
-<tr><td>+</td><td>plus</td><td>includes support for +=</td></tr>
-<tr><td>-</td><td>minus</td><td>includes support for -=</td></tr>	
-<tr><td>*</td><td>multipliedBy</td><td>includes support for *=</td></tr>	
-<tr><td>/</td><td>dividedBy</td><td>includes support for /=</td></tr>	
-<tr><td>&lt;</td><td>isLess</td><td></td></tr>	
-<tr><td>&gt;</td><td>isGreater</td><td></td></tr>	
-<tr><td>&lt;=</td><td>isGreater</td><td>result is !(left isGreater: right)</td></tr>	
-<tr><td>&gt;=</td><td>isLess</td><td>result is !(left isLess: right)</td></tr>	
+<tr><td><strong>Operator</strong></td><td><strong>Method name</strong></td><td><strong>Notes</strong></td></tr>
+<tr><td><center>+</center></td><td>plus</td><td>includes support for +=</td></tr>
+<tr><td><center>-</center></td><td>minus</td><td>includes support for -=</td></tr>	
+<tr><td><center>*</center></td><td>multipliedBy</td><td>includes support for *=</td></tr>	
+<tr><td><center>/</center></td><td>dividedBy</td><td>includes support for /=</td></tr>	
+<tr><td><center>&lt;</center></td><td>isLess</td><td></td></tr>	
+<tr><td><center>&gt;</center></td><td>isGreater</td><td></td></tr>	
+<tr><td><center>&lt;=</center></td><td>isGreater</td><td>result is !(left isGreater: right)</td></tr>	
+<tr><td><center>&gt;=</center></center></td><td>isLess</td><td>result is !(left isLess: right)</td></tr>	
 </table>
 
 _Motivation_: readability
 
 
-### Array subscript operators
+### Array and dictionary subscript operators with integer and object indexes
 
+Eero supports the same array and dictionary object subscript operators ('[]') found in Objective-C. For platforms that support them, these operators acts as aliases for methods **IndexedSubscript*, **KeyedSubscript*, etc.. However, on systems with older versions of the Foundation library which are missing this family of methods, Eero will fall back to *objectAtIndex*, *objectForKey*, etc..
+
+_Motivation_: readability, backward compatibility
+
+### Object subscript operators with NSRange indexes
+
+Objects indexed using '[NSRange]' that are derived from classes or protocols that respond to method *substringWithRange* (mainly NSString and its subclasses) will be sent that message. This allows concise string slices:
+
+```
+mystring := 'Hello, World'
+worldString := mystring[7 .. 11]
+```
+
+Other object types indexed using '[NSRange]' will sent *subarrayWithRange* (found in NSArray and its subclasses). This allows concise array slices:
+
+```
+myarray := ['a', 'b', 'c', 'd', 'e', 'f']
+abcSubarray := myarray[0 .. 2]
+```
+
+_Motivation_: readability
 
