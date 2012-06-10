@@ -534,6 +534,49 @@ FILE* file = fopen( (<span class="kt">const char*</span>)fileName, <span class="
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
+Blocks enhancements
+-------------------
 
+Blocks are generally unchanged from Apple's C/Objective-C implementation. The primary difference in Eero is the use of indentation instead of braces to enclose them. A newline must immediately follow the parameter declaration list:
 
+```c++
+myblock := ^(int x, int y)
+   if x < 0
+      printf( "value was negative! (%d)\n", x )
+      x = 0
+   return x + y
+```
+
+### Compact blocks
+
+Eero supports a compact form for blocks that only require a single expression or *return* statement. Within the parentheses following the '^' (caret), a vertical bar separates the parameters from the expression or *return* statement. Aside from a *return*, no statements are allowed, so condition statements and loops cannot be present.
+
+```c++
+xyblock := ^(int x, int y | return x + y)
+```
+```c++
+vblock := ^(int* value | *value = 0)
+```
+
+```c++
+descriptions := mylist mapWith: ^(id element | return element description)
+```
+
+### Nested functions (*const* blocks)
+
+Constructions that look and act like nested functions, but are semantically *const* blocks, are supported. These can be defined in methods, functions, or other blocks, and the normal block closure rules apply. They can also be defined within *if*, *else*, *while*, *for*, etc. indented bodies. It is possible to call them directly, like a normal function, or pass them as block arguments.
+
+<div class="highlight">
+<pre><span class="k">implementation</span> <span class="kt">MyClass</span>
+   processMutableStrings: <span class="kt">Array</span>
+      <span class="kt">void</span> addPositionSuffix( <span class="kt">id</span> obj,  <span class="kt">UInteger</span> idx, <span class="kt">BOOL*</span> stop )
+         <span class="k">if</span> obj == <span class="s">''</span>
+            *stop = <span class="nb">YES</span>
+         <span class="k">else</span>
+            obj appendFormat <span class="s">'%u'</span>, idx
+
+      strings enumerateObjectsUsingBlock: addPositionSuffix
+      addPositionSuffix = <span class="nb">nil</span>  // generates a compiler error: addPositionSuffix is a const
+<span class="k">end</span></pre>
+</div>
 
