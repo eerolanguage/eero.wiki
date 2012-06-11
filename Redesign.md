@@ -163,6 +163,17 @@ mydict['a'] = 'A'
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
+### Variable definitions using type inference and *nil* or *Nil* 
+
+Inferred variable types are of type *id* or *Class* if used with a *nil* or *Nil*, respectively:
+
+```objc
+myobject := nil  // is of type id
+myclass := Nil   // is of type Class
+```
+
+_Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
+
 ### Selector and protocol literals
 
 While the *selector* compiler directive can still be used, Eero recognizes selector literals enclosed in vertical bars:
@@ -192,13 +203,16 @@ Note that Eero interprets both two and three consecutive periods as an ellipsis.
 
 _Motivation_: readability
 
-### Variable definitions using type inference and *nil* or *Nil* 
+### NSRange variables and literals in *for* *in* loops
 
-Inferred variable types are of type *id* or *Class* if used with a *nil* or *Nil*, respectively:
+Variable or literal ranges can be used directly in *for-in* loops:
 
 ```objc
-myobject := nil  // is of type id
-myclass := Nil   // is of type Class
+for int i in myrange
+   // perform loop operations
+
+for int i in 0 .. 10
+   // perform loop operations
 ```
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
@@ -207,14 +221,35 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 
 Underscores can appear within numeric literals in order to improve readability. The underscores are ignored by the compiler, and do not modify the value in any way. They cannot be the first or last character of the literal. Some examples:
 
-```
-const TimeInMilliseconds := 30_000  // 30 seconds
-const long int MinimumBalanceInCents = 100_00  // 100 dollars
-const RGBASolidWhite := 0x_FF_FF_FF_FF
-const long double Pi = 3.141_592_653_589
-```
+<div class="highlight">
+<pre><span class="kt">const</span> TimeInMilliseconds := <span class="mi">30_000</span>  <span class="c1">// 30 seconds</span>
+<span class="kt">const long int</span> MinimumBalanceInCents = <span class="mi">100_00</span> <span class="c1">// 100 dollars</span>
+<span class="kt">const</span> RGBASolidWhite := <span class="mi">0x_FF_FF_FF_FF</span>
+<span class="kt">const long double</span> Pi = <span class="mi">3.141_592_653_589</span></pre>
+</div>
 
 _Motivation_: readability
+
+### Stricter *enum* type checking
+
+Variables of *enum* types have stronger type checking than in standard C/Objective-C. Without an explicit cast, they can only be assigned values defined for their specific *enum* type. Since the *enum* values carry type information, they can also be used with type inference.
+
+```c++
+enum RGBColors { RED, GREEN, BLUE }
+color := RED // inferred to enum type RGBColors
+
+color = GREEN // valid
+color = 0 // compiler error
+
+enum CMYKColors { CYAN, MAGENTA, YELLOW, BLACK }
+color = MAGENTA // compiler error
+```
+
+Conversion from an *enum* value to an integer type is still allowed, however:
+
+```c++
+int value = RED // valid
+```
 
 Classes
 -------
@@ -643,3 +678,6 @@ switch color
 These can be freely mixed with single and comma-separated list values within the same *switch* statement.
 
 _Motivation_: safety, readability
+
+
+
