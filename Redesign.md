@@ -1,7 +1,4 @@
-Eero is a fully header-and-binary-compatible dialect of Objective-C, implemented with a modified version of the open source LLVM/clang compiler. It features a streamlined syntax, Python-like indentation, and various new features to improve readability and reduce code clutter. It is inspired by languages such as Smalltalk, Python, and Ruby. “Eero” is pronounced [ˈe-rō] — it is similar to the English word “aero”.
-
-Eero's primary goal is readability, with a secondary goal of code safety. This is attempted by balancing a number of language design strategies: [Don’t Repeat Yourself](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself); sane defaults vs. a clear, explicit notation; [WYSIWYG](http://en.wikipedia.org/wiki/Wysiwyg); reduction of boilerplate code; make the compiler, not the programmer, do the work. The majority of what Eero brings to standard Objective-C is [syntactic sugar](http://en.wikipedia.org/wiki/Syntactic_sugar), but every attempt has been made to avoid [syntactic saccharin](http://en.wikipedia.org/wiki/Syntactic_sugar#Syntactic_saccharin).
-
+Eero is a fully header-and-binary-compatible dialect of Objective-C, implemented with a modified version of the open source LLVM/clang compiler. It features a streamlined syntax, Python-like indentation, and various features to improve readability and code safety. It is inspired by languages such as Smalltalk, Python, and Ruby. “Eero” is pronounced [ˈe-rō] — it is similar to the English word “aero”.
 
 Language Features
 =================
