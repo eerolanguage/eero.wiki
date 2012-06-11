@@ -400,7 +400,7 @@ Eero supports a limited set of common operators for Objective-C objects. All ope
 
 The comparison operator '==' (equals) and '!=' (not equal) for all objects map to the *isEqual* method (result negated for '!='). This replaces the low-level address comparison used in standard Objective-C for two objects. This allows valid comparisons of the form:
 
-```python
+```javascript
 mystring := MutableString new
 mystring appendString: 'Hello, World'
 
@@ -562,6 +562,8 @@ vblock := ^(int* value | *value = 0)
 descriptions := mylist mapWith: ^(id element | return element description)
 ```
 
+_Motivation_: readability
+
 ### Nested functions (*const* blocks)
 
 Constructions that look and act like nested functions, but are semantically *const* blocks, are supported. These can be defined in methods, functions, or other blocks, and the normal block closure rules apply. They can also be defined within *if*, *else*, *while*, *for*, etc. indented bodies. It is possible to call them directly, like a normal function, or pass them as block arguments.
@@ -579,3 +581,65 @@ Constructions that look and act like nested functions, but are semantically *con
 <span class="k">end</span></pre>
 </div>
 
+_Motivation_: readability
+
+The *switch* statement
+----------------------
+
+While being very similar in structure (and the same in performance) to the *switch* statement in the C language family, Eero makes various changes to the construct.
+
+### No fall-through 
+
+Eero *case* statements do **not** fall through, and thus do not require break statements. The ':' (colon) following the *case* value is optional, but the newline and indented code block is not (the usual off-side rules apply). Furthermore, these blocks automatically form declaration scopes (allowing declarations and definitions local to these scopes).
+
+```javascript
+switch color
+   case kRed
+      colorName = 'red'
+   case kGreen
+      colorName = 'green'
+   case kBlue
+      colorName = 'blue'
+   case kAlpha
+      ; // do nothing
+   default 
+      colorName = 'unknown'
+```
+
+The loss of convenience due to the absence of fall-through is compensated for by the safer mechanisms described in the next two sections.
+
+_Motivation_: safety, readability
+
+### Comma-separated lists of cases
+
+Cases can be grouped together as comma-separated lists of values:
+
+```javascript
+switch color
+   case kRed, kGreen, kBlue
+      colorIsValid = YES
+   default
+      colorIsValid = NO
+```
+
+These can be freely mixed with single and ranged (described in the next section) *case* values within the same *switch* statement.
+
+_Motivation_: safety, readability
+
+### Case value ranges
+
+A set of *case* values can be specified using an ellipsis between the first and last items in a consecutive range of values:
+
+```javascript
+enum Colors { RED, ORANGE, YELLOW, GREEN, BLUE, INDIGO, VIOLET }
+
+switch color
+   case RED .. VIOLET
+      colorIsValid = YES
+   default
+      colorIsValid = NO
+```
+
+These can be freely mixed with single and comma-separated list values within the same *switch* statement.
+
+_Motivation_: safety, readability
