@@ -133,6 +133,17 @@ int i = 100
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself), safety (reduces temptation to use types like _id_)
 
+### No variable shadowing
+
+Partly due to the type inference feature, and partly as a general code safety and readability improvement, variable shadowing is not permitted by the compiler. Attempting to re-declare a variable of the same name in an inner scope will result in a compilation error.
+
+```c++
+counter := 0
+if isReady
+   counter := 0 // compiler error
+```
+
+_Motivation_: safety, readability
 
 ### NSString literals using single quotes
 
@@ -679,5 +690,11 @@ These can be freely mixed with single and comma-separated list values within the
 
 _Motivation_: safety, readability
 
+Reserved symbols for future features
+------------------------------------
+
+* The symbol *import* is an unused but reserved keyword, in anticipation of the *@import* feature which will likely be introduced by Apple in the future.
+
+* '=>' is an unused but reserved operator symbol.
 
 
