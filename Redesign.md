@@ -25,8 +25,8 @@ _Motivation_: readability, safety, [DRY](http://en.wikipedia.org/wiki/Don%27t_re
 
 The first level of parentheses around conditional expressions is not required in Eero. This applies to _if_, _for_, _while_, _switch_, _catch_, etc..
 
-```objc
-if ready == YES
+```
+if counter >= 0
    counter++
 ```
 
@@ -37,10 +37,9 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 Sending messages to objects or classes (method calls) is done without square brackets. Instead, parameters are separated from one another using commas. Furthermore, message passing expressions can be grouped with parentheses, just like any other expressions.
 
 ```objc
-myarray replaceObjectAtIndex: 0, withObject: myobject
-
-myarray replaceObjectAtIndex: 1, 
-                  withObject: (myobject description)
+id myarray = NSMutableArray new
+myarray addObject: myobject
+myarray replaceObjectAtIndex: 0, withObject: (myobject description)
 ```
 
 _Motivation_: readability
@@ -52,10 +51,10 @@ Keywords
 
 Objective-C keywords are recognized as regular language keywords, and do not require an '@' character preceding them.
 
-```pascal
-interface MyClass : NSObject
-end
-```
+<div class="highlight">
+<pre><span class="k">interface</span> MyClass : <span class="kt">NSObject</span>
+<span class="k">end</span></pre>
+</div>
 _Motivation_: readability
 
 ### Logical and bitwise operators _and_, _or_, _not_, etc.
@@ -84,9 +83,10 @@ Neither C nor Objective-C support namespaces, instead relying on unique prefixes
 
 When looking to resolve symbol names, the Eero compiler first checks the name as-is, and if not found, tries again with the "NS" prefix. Types, functions, non-macro constants, etc. -- used throughout the Foundation and Cocoa frameworks -- can be used without this prefix. For example, anywhere a class name is used, "String" can be used instead of "NSString".
 
-```objc
-id mystring = String stringWithUTF8String: "Hello, World"
-```
+<div class="highlight">
+<pre><span class="kt">id</span> <span class="n">mystring</span> <span class="o">=</span> <span class="kt">String</span> <span class="nl">stringWithUTF8String:</span> <span class="s">"Hello, World"</span>
+</pre>
+</div>
 
 _Motivation_: readability
 
@@ -94,11 +94,12 @@ _Motivation_: readability
 
 In addition to the built-in "NS" prefix, users can declare their own prefixes to be applied to any scope (file, method, function, etc.). This is done through the *using* *prefix* declaration. For example, to find symbol names without providing an explicit "AB" prefix (from the AddressBook framework), the following is used:
 
-```objc
-using prefix AB
-...
-id theAddressBook = AddressBook sharedAddressBook 
-```
+<div class="highlight">
+<pre><span class="k">using</span> <span class="k">prefix</span> <span class="n">AB</span>
+<span class="p">...</span>
+<span class="kt">id</span> <span class="n">theAddressBook</span> <span class="o">=</span> <span class="n">AddressBook</span> <span class="n">sharedAddressBook</span> 
+</pre>
+</div>
 
 _Motivation_: readability
 
@@ -109,9 +110,10 @@ Variables and literals
 
 Since Objective-C objects are always references (pointers to objects), it is never valid to define object variables as anything but pointers. Eero treats all declarations of a class type as a pointer to that type implicitly, instead of issuing an error. This means that an associated asterisk is not needed.
 
-```objc
-NSString mystring = myobject description
-```
+<div class="highlight">
+<pre><span class="kt">NSString</span> <span class="n">mystring</span> <span class="o">=</span> <span class="n">myobject</span> <span class="n">description</span>
+</pre>
+</div>
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
@@ -125,9 +127,11 @@ i := 100
 
 The _const_ specifier also works with this operator:
 
-```c++
-const name := "Danielle"
-```
+<div class="highlight">
+<pre><span class="kt">const</span> <span class="n">name</span> <span class="o">:=</span> <span class="s">"Danielle"</span>
+</pre>
+</div>
+
 Variables can still be declared using explicit types in the standard C/Objective-C way:
 
 ```c++
@@ -181,10 +185,11 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 
 Inferred variable types are of type *id* or *Class* if used with a *nil* or *Nil*, respectively:
 
-```objc
-myobject := nil  // is of type id
-myclass := Nil   // is of type Class
-```
+<div class="highlight">
+<pre><span class="n">myobject</span> <span class="o">:=</span> <span class="nb">nil</span>  <span class="c1">// is of type id</span>
+<span class="n">myclass</span> <span class="o">:=</span> <span class="nb">Nil</span>   <span class="c1">// is of type Class</span>
+</pre>
+</div>
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
@@ -272,11 +277,12 @@ Classes
 
 Method parameter types are not surrounded by parentheses. Instead, like their message sending counterparts, parameters are separated by commas.
 
-```objc
- initWithBytes: const void* bytes,
-        length: UInteger length,
-      encoding: StringEncoding encoding
-```
+<div class="highlight">
+<pre> <span class="nl">initWithBytes:</span> <span class="kt">const</span> <span class="kt">void</span><span class="kt">*</span> <span class="n">bytes</span><span class="p">,</span>
+        <span class="nl">length:</span> <span class="kt">UInteger</span> <span class="n">length</span><span class="p">,</span>
+      <span class="nl">encoding:</span> <span class="kt">StringEncoding</span> <span class="n">encoding</span>
+</pre>
+</div>
 
 _Motivation_: readability
 
@@ -290,11 +296,12 @@ If omitted, method argument variable names have defaults derived from their sele
 * If no uppercase characters are encountered, the entire method or parameter name is used. For example, parameter name "encoding" results in variable name "encoding."
 If the first character in the method or parameter name is uppercase, the entire name is used. For example, method name "CreateNewString" results in variable name "CreateNewString
 
-```objc
- initWithBytes: const void*,
-        length: UInteger,
-      encoding: StringEncoding
-```
+<div class="highlight">
+<pre> <span class="nl">initWithBytes:</span> <span class="kt">const</span> <span class="kt">void</span><span class="kt">*</span><span class="p">,</span>
+        <span class="nl">length:</span> <span class="kt">UInteger</span><span class="p">,</span>
+      <span class="nl">encoding:</span> <span class="kt">StringEncoding</span>
+</pre>
+</div>
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
@@ -302,12 +309,13 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 
 To specify a return type, a comma followed by the *return* keyword and a type is used. Unlike Objective-C, if unspecified, there is no return value for the method (this does not affect Foundation, Cocoa, or any other legacy headers imported by the module).
 
-```objc
- initWithBytes: const void*,
-        length: UInteger,
-      encoding: StringEncoding,
-         return id
-```
+<div class="highlight">
+<pre> <span class="nl">initWithBytes:</span> <span class="kt">const</span> <span class="kt">void</span><span class="kt">*</span><span class="p">,</span>
+        <span class="nl">length:</span> <span class="kt">UInteger</span><span class="p">,</span>
+      <span class="nl">encoding:</span> <span class="kt">StringEncoding</span><span class="p">,</span>
+         <span class="k">return</span> <span class="kt">id</span>
+</pre>
+</div>
 
 _Motivation_: readability, [WYSIWYG](http://en.wikipedia.org/wiki/Wysiwyg)
 
@@ -315,13 +323,14 @@ _Motivation_: readability, [WYSIWYG](http://en.wikipedia.org/wiki/Wysiwyg)
 
 Like standard Objective-C, whether a method is an instance or class method is determined by a preceding '-' or '+', respectively. However, the '-' is optional for Eero.
 
-```c++
-interface MyStringClass : Object
-   + stringWithUTF8String: const char*, return instancetype
-   initWithCString: const char*, encoding: StringEncoding, return instancetype
-   initWithString: String, return instancetype
-end
-```
+<div class="highlight">
+<pre><span class="k">interface</span> <span class="n">MyStringClass</span> <span class="o">:</span> <span class="kt">Object</span>
+   <span class="n">+</span> <span class="nl">stringWithUTF8String:</span> <span class="kt">const</span> <span class="kt">char</span><span class="kt">*</span><span class="p">,</span> <span class="k">return</span> <span class="kt">instancetype</span>
+   <span class="nl">initWithCString:</span> <span class="kt">const</span> <span class="kt">char</span><span class="kt">*</span><span class="p">,</span> <span class="nl">encoding:</span> <span class="kt">StringEncoding</span><span class="p">,</span> <span class="k">return</span> <span class="kt">instancetype</span>
+   <span class="nl">initWithString:</span> <span class="kt">String</span><span class="p">,</span> <span class="k">return</span> <span class="kt">instancetype</span>
+<span class="k">end</span>
+</pre>
+</div>
 
 _Motivation_: readability (via sane defaults)
 
@@ -333,25 +342,25 @@ There are two distinct parts to the process: flagging the parameters in the inte
 
 For the interface, optional parameters are enclosed in square brackets (following a common technical documentation convention):
 
-```c++
-interface MyClass : Object
-   openFile String, [withPermissions: String], return FileHandle
-end
-```
+<div class="highlight">
+<pre><span class="k">interface</span> <span class="n">MyClass</span> <span class="o">:</span> <span class="kt">Object</span>
+   <span class="n">openFile</span> <span class="kt">String</span><span class="o">,</span> <span class="p">[</span><span class="n">withPermissions</span><span class="o">:</span> <span class="kt">String</span><span class="p">]</span><span class="o">,</span> <span class="n">return</span> <span class="kt">FileHandle</span>
+<span class="k">end</span>
+</pre>
+</div>
 
 For the implementation, the default values of the optional parameters are assigned using an '=' (equal) after the type or variable name, followed by the default assignment expression:
 
 <div class="highlight">
-<pre>
-<strong>implementation</strong> MyClass
-   openFile: String, withPermissions: String = <span class="s">'r'</span>, <strong>return</strong> FileHandle
-      handle := <span class="nb">nil</span>
-      <strong>if</strong> permissions == <span class="s">'r'</span>
-         handle = FileHandle fileHandleForReadingAtPath: file
-      <strong>else if</strong> permissions == <span class="s">'w'</span> <strong>or</strong> permissions == <span class="s">'rw'</span>
-         handle = FileHandle fileHandleForWritingAtPath: file
-      <strong>return</strong> handle
-<strong>end</strong>
+<pre><span class="k">implementation</span> <span class="n">MyClass</span>
+   <span class="n">openFile</span><span class="p">:</span> <span class="kt">String</span><span class="p">,</span> <span class="n">withPermissions</span><span class="p">:</span> <span class="kt">String</span> <span class="o">=</span> <span class="s">'r'</span><span class="p">,</span> <span class="k">return</span> <span class="kt">FileHandle</span>
+      <span class="n">handle</span> <span class="p">:</span><span class="o">=</span> <span class="nb">nil</span>
+      <span class="k">if</span> <span class="n">permissions</span> <span class="o">==</span> <span class="s">'r'</span>
+         <span class="n">handle</span> <span class="o">=</span> <span class="n">FileHandle</span> <span class="n">fileHandleForReadingAtPath</span><span class="p">:</span> <span class="n">file</span>
+      <span class="k">else</span> <span class="k">if</span> <span class="n">permissions</span> <span class="o">==</span> <span class="s">'w'</span> <span class="ow">or</span> <span class="n">permissions</span> <span class="o">==</span> <span class="s">'rw'</span>
+         <span class="n">handle</span> <span class="o">=</span> <span class="n">FileHandle</span> <span class="n">fileHandleForWritingAtPath</span><span class="p">:</span> <span class="n">file</span>
+      <span class="k">return</span> <span class="n">handle</span>
+<span class="k">end</span>
 </pre>
 </div>
 
@@ -359,24 +368,26 @@ An added advantage is that the user of the interface should not generally know (
 
 Because of this separation of interface and implementation, and like properties’ *synthesize*, this convenience notation is not required; the individual methods can be constructed manually:
 
-```objc
-implementation MyClass
-   openFile: String, withPermissions: String, return FileHandle
-      ...
-   openFile: String, return FileHandle
-      ...
-end
-```
+<div class="highlight">
+<pre><span class="k">implementation</span> <span class="n">MyClass</span>
+   <span class="nl">openFile:</span> <span class="kt">String</span><span class="p">,</span> <span class="nl">withPermissions:</span> <span class="kt">String</span><span class="p">,</span> <span class="k">return</span> <span class="kt">FileHandle</span>
+      <span class="p">...</span>
+   <span class="nl">openFile:</span> <span class="kt">String</span><span class="p">,</span> <span class="k">return</span> <span class="kt">FileHandle</span>
+      <span class="p">...</span>
+<span class="k">end</span>
+</pre>
+</div>
 
 The same holds for interfaces with discrete method declarations and corresponding implementations using the assignment notation. Thus even standard Objective-C interfaces and protocols can benefit.
 
 Optional parameters are restricted to the second and subsequent items. However, required and optional parameters may be alternated (thanks to named parameters, there are no C++-like restrictions in this regard):
 
-```objc
-interface MyClass : Object
-   openFile: String, [withPermissions: String], seekToEnd: BOOL, [closeAfterReading: BOOL], return FileHandle
-end
-```
+<div class="highlight">
+<pre><span class="k">interface</span> <span class="n">MyClass</span> <span class="o">:</span> <span class="kt">Object</span>
+   <span class="nl">openFile:</span> <span class="kt">String</span><span class="p">,</span> <span class="p">[</span><span class="nl">withPermissions:</span> <span class="kt">String</span><span class="p">],</span> <span class="nl">seekToEnd:</span> <span class="kt">BOOL</span><span class="p">,</span> <span class="p">[</span><span class="nl">closeAfterReading:</span> <span class="kt">BOOL</span><span class="p">],</span> <span class="k">return</span> <span class="kt">FileHandle</span>
+<span class="k">end</span>
+</pre>
+</div>
 
 Like all other Eero features, this does not introduce any binary breaks. This is just syntactic sugar that generates simple boiler-plate methods “under the hood.”
 
@@ -386,23 +397,24 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 
 A default return expression can be specified for a method definition by providing an '=' (equal) after the return type, followed by an expression:
 
-
-```
-openFile: String, withPermissions: String, return FileHandle = nil
-   if permissions == 'r'
-      return FileHandle fileHandleForReadingAtPath: file
-   else if permissions == 'w' or permissions == 'rw'
-      return = FileHandle fileHandleForWritingAtPath: file
-```
+<div class="highlight">
+<pre><span class="n">openFile</span><span class="o">:</span> <span class="kt">String</span><span class="o">,</span> <span class="n">withPermissions</span><span class="o">:</span> <span class="kt">String</span><span class="o">,</span> <span class="k">return</span> <span class="kt">FileHandle</span> <span class="o">=</span> <span class="n">nil</span>
+   <span class="k">if</span> <span class="n">permissions</span> <span class="o">==</span> <span class="s1">'r'</span>
+      <span class="k">return</span> <span class="n">FileHandle</span> <span class="n">fileHandleForReadingAtPath</span><span class="o">:</span> <span class="n">file</span>
+   <span class="k">else</span> <span class="k">if</span> <span class="n">permissions</span> <span class="o">==</span> <span class="s1">'w'</span> <span class="k">or</span> <span class="n">permissions</span> <span class="o">==</span> <span class="s1">'rw'</span>
+      <span class="k">return</span> <span class="o">=</span> <span class="n">FileHandle</span> <span class="n">fileHandleForWritingAtPath</span><span class="o">:</span> <span class="n">file</span>
+</pre>
+</div>
 
 If no *return* statement is encountered in the method body, the method will return the value of this expression. This also allows compact method definitions for a getter-like or stubbed methods:
 
-```python
-interface MyClass: Object
-   model, return String = 'G35'
-   serialNumber, return String = 'X344434AABC'
-end
-```
+<div class="highlight">
+<pre><span class="k">interface</span> <span class="n">MyClass </span><span class="p">:</span> <span class="kt">Object</span>
+   <span class="n">model</span><span class="p">,</span> <span class="k">return</span> <span class="kt">String</span> <span class="o">=</span> <span class="s">'G35'</span>
+   <span class="n">serialNumber</span><span class="p">,</span> <span class="k">return</span> <span class="kt">String</span> <span class="o">=</span> <span class="s">'X344434AABC'</span>
+<span class="k">end</span>
+</pre>
+</div>
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
@@ -410,15 +422,16 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 
 While still requiring placement at the beginning of an interface or implementation, member variables do not require surrounding curly braces:
 
-```objc
-interface MyClass : Object
-   private
-      int counter
-      id delegate
-   model, return String
-   serialNumber, return String
-end
-```
+<div class="highlight">
+<pre><span class="k">interface</span> <span class="n">MyClass</span> <span class="o">:</span> <span class="kt">Object</span>
+   <span class="k">protected</span>
+      <span class="kt">int</span> <span class="n">counter</span>
+      <span class="kt">id</span> <span class="n">delegate</span>
+   <span class="n">model</span><span class="p">,</span> <span class="k">return</span> <span class="kt">String</span>
+   <span class="n">serialNumber</span><span class="p">,</span> <span class="k">return</span> <span class="kt">String</span>
+<span class="k">end</span>
+</pre>
+</div>
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
@@ -426,17 +439,18 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 
 A single property specification can be used with a group of declarations. They must follow any member variables.
 
-```objc
-interface MyClass : Object
-   private
-      id delegate
-   property (assign)
-      String name
-      String desc
-   model, return String
-   serialNumber, return String
-end
-```
+<div class="highlight">
+<pre><span class="k">interface</span> <span class="n">MyClass</span> <span class="o">:</span> <span class="kt">Object</span>
+   <span class="k">protected</span>
+      <span class="kt">id</span> <span class="n">delegate</span>
+   <span class="k">property</span> <span class="k">(</span><span class="k">assign</span><span class="k">)</span>
+      <span class="kt">String</span> <span class="n">name</span>
+      <span class="kt">String</span> <span class="n">desc</span>
+   <span class="n">model</span><span class="p">,</span> <span class="k">return</span> <span class="kt">String</span>
+   <span class="n">serialNumber</span><span class="p">,</span> <span class="k">return</span> <span class="kt">String</span>
+<span class="k">end</span>
+</pre>
+</div>
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
@@ -449,13 +463,14 @@ Eero supports a limited set of common operators for Objective-C objects. All ope
 
 The comparison operator '==' (equals) and '!=' (not equal) for all objects map to the *isEqual* method (result negated for '!='). This replaces the low-level address comparison used in standard Objective-C for two objects. This allows valid comparisons of the form:
 
-```javascript
-mystring := MutableString new
-mystring appendString: 'Hello, World'
+<div class="highlight">
+<pre><span class="n">mystring</span> <span class="p">:</span><span class="o">=</span> <span class="n">MutableString</span> <span class="n">new</span>
+<span class="n">mystring</span> <span class="n">appendString</span><span class="p">:</span> <span class="s">'Hello, World'</span>
 
-if mystring == 'Hello, World'
-   // gets here, since above condition is true
-```
+<span class="k">if</span> <span class="n">mystring</span> <span class="o">==</span> <span class="s">'Hello, World'</span>
+   <span class="c1">// gets here, since above condition is true</span>
+</pre>
+</div>
 
 Explicit address comparisons can still be performed by casting both operands to *void** types.
 
@@ -538,17 +553,18 @@ mystring := (String) someObject  // same as "(String*) someObject"
 
 “Casting” a primitive data type to an Objective-C class results in the creation of an object of that type (boxing), implicitly using the appropriate method to do so. For example:
 
-```c++
-unsigned int age = 25
-ageAsNumberObject := (Number) age  // same as (Number numberWithUnsignedInt: age)
-array := [ (Number) 1.0, (Number) 2.0, (Number) 3.0 ]  // same as (Number numberWithDouble: x)
-```
+<div class="highlight">
+<pre><span class="kt">unsigned</span> <span class="kt">int</span> <span class="n">age</span> <span class="o">=</span> <span class="mi">25</span>
+<span class="n">ageAsNumberObject</span> <span class="o">:=</span> <span class="p">(</span><span class="kt">Number</span><span class="p">)</span> <span class="n">age</span>  <span class="c1">// same as (Number numberWithUnsignedInt: age)</span>
+<span class="n">array</span> <span class="o">:=</span> <span class="p">[</span> <span class="p">(</span><span class="kt">Number</span><span class="p">)</span> <span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="kt">Number</span><span class="p">)</span> <span class="mf">2.0</span><span class="p">,</span> <span class="p">(</span><span class="kt">Number</span><span class="p">)</span> <span class="mf">3.0</span> <span class="p">]</span>  <span class="c1">// same as (Number numberWithDouble: x)</span>
+</pre>
+</div>
 
 This works with any class that implements the appropriate *numberWith&lt;Type&gt;* class methods. 
 
 C-style character strings are also supported, implicitly using class method *stringWithUTF8String*:
 
-```py3
+```c++
 const char* helloworld = "Hello, World"
 stringObject := (String) helloworld
 mutableStringObject := (MutableString) helloworld
@@ -567,15 +583,17 @@ age := (unsigned int) ageAsNumberObject
 
 Methods *intValue*, *unsignedIntValue*, *doubleValue*, etc. are used, as determined by the cast type. These messages are sent to objects of any type, so any class that supports these methods can take advantage of them, not just *NSNumber* and its subclasses. For example, since *NSString* supports *floatValue*, this works:
 
-```python
-pi := (float) '3.14159'
-```
+
+<div class="highlight">
+<pre><span class="n">pi</span> <span class="p">:</span><span class="o">=</span> <span class="p">(</span><span class="kt">float</span><span class="p">)</span> <span class="s">'3.14159'</span>
+</pre>
+</div>
 
 Conversion of *NSString* objects to C strings (technically, UTF8 strings) is also supported, sending message *UTF8String* to the source object:
 
 <div class="highlight">
 <pre>helloworld := (<span class="kt">const char*</span>) <span class="s">'Hello World'</span>
-FILE* file = fopen( (<span class="kt">const char*</span>)fileName, <span class="s">"r"</span> )
+<span class="kt">FILE*</span> file = fopen( (<span class="kt">const char*</span>)fileName, <span class="s">"r"</span> )
 </pre>
 </div>
 
@@ -607,7 +625,7 @@ xyblock := ^(int x, int y | return x + y)
 vblock := ^(int* value | *value = 0)
 ```
 
-```c++
+```objc
 descriptions := mylist mapWith: ^(id element | return element description)
 ```
 
@@ -663,13 +681,14 @@ _Motivation_: safety, readability
 
 Cases can be grouped together as comma-separated lists of values:
 
-```javascript
-switch color
-   case kRed, kGreen, kBlue
-      colorIsValid = YES
-   default
-      colorIsValid = NO
-```
+<div class="highlight">
+<pre><span class="k">switch</span> <span class="nx">color</span>
+   <span class="k">case</span> <span class="nx">kRed</span><span class="p">,</span> <span class="nx">kGreen</span><span class="p">,</span> <span class="nx">kBlue</span>
+      <span class="nx">colorIsValid</span> <span class="o">=</span> <span class="nb">YES</span>
+   <span class="k">default</span>
+      <span class="nx">colorIsValid</span> <span class="o">=</span> <span class="nb">NO</span>
+</pre>
+</div>
 
 These can be freely mixed with single and ranged (described in the next section) *case* values within the same *switch* statement.
 
@@ -679,15 +698,16 @@ _Motivation_: safety, readability
 
 A set of *case* values can be specified using an ellipsis between the first and last items in a consecutive range of values:
 
-```javascript
-enum Colors { RED, ORANGE, YELLOW, GREEN, BLUE, INDIGO, VIOLET }
+<div class="highlight">
+<pre><span class="k">enum</span> <span class="n">Colors</span> <span class="p">{</span> <span class="n">RED</span><span class="p">,</span> <span class="n">ORANGE</span><span class="p">,</span> <span class="n">YELLOW</span><span class="p">,</span> <span class="n">GREEN</span><span class="p">,</span> <span class="n">BLUE</span><span class="p">,</span> <span class="n">INDIGO</span><span class="p">,</span> <span class="n">VIOLET</span> <span class="p">}</span>
 
-switch color
-   case RED .. VIOLET
-      colorIsValid = YES
-   default
-      colorIsValid = NO
-```
+<span class="k">switch</span> <span class="n">color</span>
+   <span class="k">case</span> <span class="n">RED</span> <span class="p">..</span> <span class="n">VIOLET</span>
+      <span class="n">colorIsValid</span> <span class="o">=</span> <span class="nb">YES</span>
+   <span class="k">default</span>
+      <span class="n">colorIsValid</span> <span class="o">=</span> <span class="nb">NO</span>
+</pre>
+</div>
 
 These can be freely mixed with single and comma-separated list values within the same *switch* statement.
 
