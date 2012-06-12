@@ -265,7 +265,7 @@ enum CMYKColors { CYAN, MAGENTA, YELLOW, BLACK }
 color = MAGENTA // compiler error
 ```
 
-Conversion from an *enum* value to an integer type is still allowed, however:
+Implicit conversion from an *enum* value to an integer type is still allowed, however:
 
 ```c++
 int value = RED // valid
