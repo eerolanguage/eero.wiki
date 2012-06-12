@@ -159,7 +159,7 @@ mynsstring := 'Hello, world'
 
 _Motivation_: readability
 
-### Array and dictionary literals: no '@' needed
+### No '@' needed for array and dictionary literals
 
 As in Objective-C, you can express array and dictionary literals with square and curly brackets, respectively. However, no '@' symbol is needed:
 
