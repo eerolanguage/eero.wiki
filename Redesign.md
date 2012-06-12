@@ -276,7 +276,7 @@ Classes
 
 ### Method parameter type names are not enclosed in parentheses
 
-Do not enclose method parameter types in parentheses. Instead, separate them with commas, like their message-sending counterparts.
+In Eero, you do not enclose method parameter types in parentheses. However, like their message-sending counterparts, you do separate parameters with commas.
 
 <div class="highlight">
 <pre> <span class="nl">initWithBytes:</span> <span class="kt">const</span> <span class="kt">void</span><span class="kt">*</span> <span class="n">bytes</span><span class="p">,</span>
@@ -289,7 +289,7 @@ _Motivation_: readability
 
 ### Method parameters have default variable names
 
-If omitted, the defaults of method argument variable names are derived from their selector names. They're determined by the following rules, listed by most to least commonly encountered:
+If omitted, Eero generates argument variable names derived from their selectors. They're determined by the following rules, listed by most to least commonly encountered:
 
 * If the method or parameter name contains words separated by camel case, then the last word (scanning left to right), converted entirely to lowercase, is used. For example, method name "initWithString" results in variable name "string."
 
@@ -310,7 +310,7 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 
 ### Method return type specified by trailing *return*, *void* by default if omitted
 
-To specify a return type, use a comma followed by the *return* keyword and a type. Unlike Objective-C, if unspecified, there is no return value for the method. This does not affect Foundation, Cocoa, or any other legacy headers imported by the module.
+To specify a return type, use a comma followed by the *return* keyword and a type. Unlike Objective-C, if unspecified, there is no return value for the method. This does not affect Foundation, Cocoa, or any other imported legacy headers.
 
 <div class="highlight">
 <pre> <span class="nl">initWithBytes:</span> <span class="kt">const</span> <span class="kt">void</span><span class="kt">*</span><span class="p">,</span>
@@ -339,7 +339,7 @@ _Motivation_: readability (via sane defaults)
 
 ### Optional parameters and default arguments
 
-Eero supports a shorthand notation for optional method parameters and default arguments. The Objective-C way of doing this ‚Äî defining a set of methods, some of which omit parameters ‚Äî is still possible, and can be mixed freely with this notation.
+Eero supports a shorthand notation for optional method parameters and default arguments. The Objective-C way of doing this -- defining a set of methods, some of which omit parameters -- is still possible, and can be mixed freely with this notation.
 
 There are two distinct parts to the process: flagging the parameters in the interface/protocol as optional, and specifying default values in the implementation.
 
@@ -369,7 +369,7 @@ For the implementation, the default values of the optional parameters are assign
 
 An added advantage is that the user of the interface should not generally know (or care about) what the default value is; it's an implementation detail.
 
-Because of this separation of interface and implementation, and like properties‚Äô *synthesize*, this convenience notation is not required. The individual methods can be constructed manually, like so:
+Because of this separation of interface and implementation, and like properties' *synthesize*, this convenience notation is not required. The individual methods can be constructed manually, like so:
 
 <div class="highlight">
 <pre><span class="k">implementation</span> <span class="n">MyClass</span>
@@ -392,7 +392,7 @@ Optional parameters are restricted to the second and subsequent items. However, 
 </pre>
 </div>
 
-Like all other Eero features, this does not introduce any binary breaks. This is just syntactic sugar that generates simple boiler-plate methods ‚Äúunder the hood.‚Äù
+Like all other Eero features, this does not introduce any binary breaks. This is just syntactic sugar that generates simple boiler-plate methods "under the hood."
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
@@ -533,7 +533,7 @@ mystring := 'Hello, World'
 worldString := mystring[7 .. 11]
 ```
 
-Other object types indexed using '[NSRange]' will be sent *subarrayWithRange* (found in NSArray and its subclasses). This allows concise array slices:
+All other object types indexed using '[NSRange]' will be sent *subarrayWithRange* (found in NSArray and its subclasses). This allows concise array slices:
 
 ```py3
 myarray := ['a', 'b', 'c', 'd', 'e', 'f']
@@ -546,7 +546,7 @@ _Motivation_: readability
 Special object casts (boxing and unboxing)
 ------------------------------------------
 
-**Note:** Although not directly related to these conversions, casting an object variable to a class (without the trailing ‚Äú*‚Äù) simply casts the object to the target class type. This is in line with Eero‚Äôs general class-name policy:
+**Note:** Although not directly related to these conversions, casting an object variable to a class (without the trailing "*") simply casts the object to the target class type. This is in line with Eero's general class-name policy:
 
 ```c++
 mystring := (String) someObject  // same as "(String*) someObject"
@@ -554,7 +554,7 @@ mystring := (String) someObject  // same as "(String*) someObject"
 
 ### Converting primitive data types to objects (boxing)
 
-‚ÄúCasting‚Äù a primitive data type to an Objective-C class results in the creation of an object of that type (boxing), implicitly using the appropriate method to do so. For example:
+"Casting" a primitive data type to an Objective-C class results in the creation of an object of that type (boxing), implicitly using the appropriate method to do so. For example:
 
 <div class="highlight">
 <pre><span class="kt">unsigned</span> <span class="kt">int</span> <span class="n">age</span> <span class="o">=</span> <span class="mi">25</span>
@@ -578,14 +578,13 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 
 ### Converting objects to primitive data types (unboxing)
 
-‚ÄúCasting‚Äù an Objective-C object to a primitive data type results in a value extraction (unboxing), implicitly using the appropriate method to do so:
+"Casting" an Objective-C object to a primitive data type results in a value extraction (unboxing), implicitly using the appropriate method to do so:
 
 ```c++
 age := (unsigned int) ageAsNumberObject
 ```
 
 Methods *intValue*, *unsignedIntValue*, *doubleValue*, etc. are used, as determined by the cast type. These messages are sent to objects of any type, so any class that supports these methods (not just *NSNumber* and its subclasses) can take advantage of them. For example, since *NSString* supports *floatValue*, this works:
-
 
 <div class="highlight">
 <pre><span class="n">pi</span> <span class="p">:</span><span class="o">=</span> <span class="p">(</span><span class="kt">float</span><span class="p">)</span> <span class="s">'3.14159'</span>
@@ -619,7 +618,7 @@ myblock := ^(int x, int y)
 
 ### Compact blocks
 
-Eero supports a compact form for blocks that only require a single expression or *return* statement. Within the parentheses following the '^' (caret), a vertical bar separates the parameters from the expression or *return* statement. Aside from a *return*, no statements are allowed, so condition statements and loops cannot be present.
+Eero supports a compact form for blocks that only requires a single expression or *return* statement. Within the parentheses following the '^' (caret), a vertical bar separates the parameters from the expression or *return* statement. Aside from a *return*, no statements are allowed, so condition statements and loops cannot be present.
 
 ```c++
 xyblock := ^(int x, int y | return x + y)
