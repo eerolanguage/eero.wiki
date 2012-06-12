@@ -159,7 +159,7 @@ mynsstring := 'Hello, world'
 
 _Motivation_: readability
 
-### Array and dictionary literals: no '@' needed, mutable forms
+### Array and dictionary literals: no '@' needed
 
 As in Objective-C, you can express array and dictionary literals with square and curly brackets, respectively. However, no '@' symbol is needed:
 
@@ -169,7 +169,11 @@ myarray := ['a', 'b', 'c']
 mydict := { 'a' : 'A', 'b' : 'B', 'c', 'C' }
 ```
 
-Non-empty array and dictionary literals are immutable. However, unlike Objective-C, empty literals are mutable, allowing:
+_Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
+
+### Mutable array and dictionary literals
+
+Non-empty array and dictionary literals are immutable. However, unlike Objective-C, empty literals are the mutable versions of their classes, allowing:
 
 ```
 mydict : = {}
