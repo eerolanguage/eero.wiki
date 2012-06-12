@@ -1,4 +1,4 @@
-Eero is a fully header-and-binary-compatible dialect of Objective-C, implemented with a modified version of the Apple-sponsored LLVM/clang open source compiler. It features a streamlined syntax, Python-like indentation, and various features to improve readability and code safety. It is inspired by languages such as Smalltalk, Python, and Ruby. “Eero” is pronounced [ˈe-rō] — it is similar to the English word “aero”.
+Eero is a fully header- and binary-compatible dialect of Objective-C, implemented with a modified version of the Apple-sponsored LLVM/clang open-source compiler. It features a streamlined syntax, Python-like indentation, and other features that improve readability and code safety. It is inspired by languages such as Smalltalk, Python, and Ruby. "Eero" is pronounced [ˈe-rō]‚ and is similar to the English word "aero".
 
 Language Features
 =================
@@ -8,19 +8,19 @@ General code structure
 
 ### Optional semicolons
 
-Semicolons serve the same general purpose in Eero as they do in C/Objective-C. That is, they terminate and separate statements and declarations. However, in Eero, they are in most cases optional. Much like Python and Ruby, newlines are relevant in that statements generally end with them, but the parser will handle unambiguous statement continuations onto subsequent lines. Things like dangling commas or arithmetic operators are obvious examples, but the parser handles other situations as well.
+Semicolons serve the same general purpose in Eero as they do in C/Objective-C. That is, they terminate and separate statements and declarations. However, in Eero, they're usually optional. As in Python and Ruby, statements generally end with newlines, but the parser will also handle unambiguous statement continuations onto subsequent lines. Dangling commas or arithmetic operators aren't a problem in Eero, and the parser handles other situations as well.
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
 ### Off-side rule (indentation indicates block scope)
 
-Like Python (and various other languages), Eero adheres to the [off-side](http://en.wikipedia.org/wiki/Off-side_rule) rule for block scope. The level of indentation is not dictated by the compiler, but must remain consistent for consecutive lines in a particular block. This mechanism completely supplants the use of curly braces as block delimiters.
+Like Python (and various other languages), Eero adheres to the [off-side](http://en.wikipedia.org/wiki/Off-side_rule) rule for block scope. The compiler doesn't dictate the level of indentation, but it must remain consistent for consecutive lines in a particular block. This mechanism completely supplants the use of curly braces as block delimiters.
 
 _Motivation_: readability, safety, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself), [WYSIWYG](http://en.wikipedia.org/wiki/Wysiwyg)
 
 ### Optional parentheses around conditions
 
-The first level of parentheses around conditional expressions is not required in Eero. This applies to _if_, _for_, _while_, _switch_, _catch_, etc..
+Eero doesn't require the first level of parentheses around conditional expressions. This applies to _if_, _for_, _while_, _switch_, _catch_, etc..
 
 ```
 if counter >= 0
@@ -31,7 +31,7 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 
 ### Message passing without square brackets
 
-Sending messages to objects or classes (method calls) is done without square brackets. Instead, parameters are separated from one another using commas. Furthermore, message passing expressions can be grouped with parentheses, just like any other expressions.
+In Eero, you send messages to objects or classes (method calls) without using square brackets. Instead, you separate parameters using commas. Furthermore, you can group message-passing expressions with parentheses, just as you can any other expressions.
 
 ```objc
 id myarray = NSMutableArray new
@@ -46,7 +46,7 @@ Keywords
 
 ### Objective-C keywords without '@'
 
-Objective-C keywords are recognized as regular language keywords, and do not require an '@' character preceding them.
+Eero recognizes Objective-C keywords as regular language keywords. They don't need to be preceded by an '@' character.
 
 <div class="highlight">
 <pre><span class="k">interface</span> MyClass : <span class="kt">NSObject</span>
@@ -56,7 +56,7 @@ _Motivation_: readability
 
 ### Logical and bitwise operators _and_, _or_, _not_, etc.
 
-Eero recognizes the alternative logical and bitwise operators introduced in C++ (they are also available to standard C through inclusion of header iso646.h, introduced to the C90 standard in 1995).
+Eero recognizes the alternative logical and bitwise operators introduced in C++. They're also available to standard C through the inclusion of header iso646.h, introduced to the C90 standard in 1995.
 
 ```python
 if ready and initialized
@@ -74,11 +74,11 @@ _Motivation_: safety
 Namespaces
 ----------
 
-Neither C nor Objective-C support namespaces, instead relying on unique prefixes to prevent symbol collisions. Eero provides a backward-compatible way of obtaining some of the readability benefits of namespaces.
+Neither C nor Objective-C supports namespaces, instead relying on unique prefixes to prevent symbol collisions. Eero provides a backward-compatible way of obtaining some of the readability benefits of namespaces.
 
 ### Built-in symbol search on names with the "NS" prefix
 
-When looking to resolve symbol names, the Eero compiler first checks the name as-is, and if not found, tries again with the "NS" prefix. Types, functions, non-macro constants, etc. -- used throughout the Foundation and Cocoa frameworks -- can be used without this prefix. For example, anywhere a class name is used, "String" can be used instead of "NSString".
+When looking to resolve symbol names, the Eero compiler first checks the name as-is, and if not found, tries again with the "NS" prefix. You can use, without this prefix, the types, functions, non-macro constants, and so on found throughout the Foundation and Cocoa frameworks. For example, anywhere a class name is used, you can use "String" instead of "NSString".
 
 <div class="highlight">
 <pre><span class="kt">id</span> <span class="n">mystring</span> <span class="o">=</span> <span class="kt">String</span> <span class="nl">stringWithUTF8String:</span> <span class="s">"Hello, World"</span>
@@ -89,7 +89,7 @@ _Motivation_: readability
 
 ### User-defined prefix namespaces
 
-In addition to the built-in "NS" prefix, users can declare their own prefixes to be applied to any scope (file, method, function, etc.). This is done through the *using* *prefix* declaration. For example, to find symbol names without providing an explicit "AB" prefix (from the AddressBook framework), the following is used:
+Users can declare, in addition to the built-in "NS" prefix, their own prefixes to be applied to any scope (file, method, function, etc.). This is done through the *using* *prefix* declaration. For example, to find symbol names without providing an explicit "AB" prefix (from the AddressBook framework), use the following:
 
 <div class="highlight">
 <pre><span class="k">using</span> <span class="k">prefix</span> <span class="n">AB</span>
@@ -105,7 +105,7 @@ Variables and literals
 
 ### Object declarations are assumed to be pointers
 
-Since Objective-C objects are always references (pointers to objects), it is never valid to define object variables as anything but pointers. Eero treats all declarations of a class type as a pointer to that type implicitly, instead of issuing an error. This means that an associated asterisk is not needed.
+Since Objective-C objects are always references (pointers to objects), it is never valid to define object variables as anything but pointers. Instead of issuing an error, Eero implicitly treats all declarations of a class type as a pointer to that type. This means that no associated asterisk is needed.
 
 <div class="highlight">
 <pre><span class="kt">NSString</span> <span class="n">mystring</span> <span class="o">=</span> <span class="n">myobject</span> <span class="n">description</span>
@@ -116,7 +116,7 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 
 ### Local type inference
 
-Local variables can be declared and initialized using the Eero-specific **```:=```** operator. For example, the following code declares an integer initialized with a value:
+You can declare and initialize local variables using the Eero-specific **```:=```** operator. For example, the following code declares an integer initialized with a value:
 
 ```c++
 i := 100
@@ -129,7 +129,7 @@ The _const_ specifier also works with this operator:
 </pre>
 </div>
 
-Variables can still be declared using explicit types in the standard C/Objective-C way:
+You can still declare variables in the standard C/Objective-C way, using explicit types:
 
 ```c++
 int i = 100
@@ -139,7 +139,7 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 
 ### No variable shadowing
 
-Partly due to the type inference feature, and partly as a general code safety and readability improvement, variable shadowing is not permitted by the compiler. Attempting to re-declare a variable of the same name in an inner scope will result in a compilation error.
+Partly due to the type inference feature, and partly as a general code safety and readability improvement, the compiler does not permit variable shadowing. Attempting to re-declare a variable of the same name in an inner scope will result in a compilation error.
 
 ```c++
 counter := 0
@@ -151,7 +151,7 @@ _Motivation_: safety, readability
 
 ### NSString literals using single quotes
 
-In Eero, Objective-C/Foundation string literals are enclosed in single quotes, with no preceding '@' symbol:
+In Eero, you enclose Objective-C/Foundation string literals in single quotes, with no preceding '@' symbol:
 
 ```
 mynsstring := 'Hello, world'
@@ -161,7 +161,7 @@ _Motivation_: readability
 
 ### Array and dictionary literals: no '@' needed, mutable forms
 
-As in Objective-C, array and dictionary literals can be expressed with square and curly brackets, respectively. However, no '@' symbol is needed:
+As in Objective-C, you can express array and dictionary literals with square and curly brackets, respectively. However, no '@' symbol is needed:
 
 ```
 myarray := ['a', 'b', 'c']
@@ -180,7 +180,7 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 
 ### Variable definitions using type inference and *nil* or *Nil* 
 
-Inferred variable types are of type *id* or *Class* if used with a *nil* or *Nil*, respectively:
+If used with a *nil* or *Nil*, inferred variable types are of type *id* or *Class*, respectively:
 
 <div class="highlight">
 <pre><span class="n">myobject</span> <span class="o">:=</span> <span class="nb">nil</span>  <span class="c1">// is of type id</span>
@@ -192,13 +192,13 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 
 ### Selector and protocol literals
 
-While the *selector* compiler directive can still be used, Eero recognizes selector literals enclosed in vertical bars:
+While you can still use the *selector* compiler directive, Eero recognizes selector literals enclosed in vertical bars:
 
 ```objc
 myobject performSelector: |applicationReady:|, withObject: nil, afterDelay: 0
 ```
 
-Protocol literals are enclosed in angle brackets:
+Enclose protocol literals in angle brackets:
 
 ```objc
 if myobject conformsToProtocol: <Coding>
@@ -209,7 +209,7 @@ _Motivation_: readability
 
 ### NSRange literals (and expressions) using '..' or '...'
 
-Range literals can be created with integer values (or variables) separated by an ellipsis, which expresses an (inclusive) sequence stored as an NSRange struct. For example:
+You can create range literals with integer values (or variables) separated by an ellipsis, which expresses an (inclusive) sequence stored as an NSRange struct. For example:
 
 ```objc
 myrange := 0 .. 10  // the equivalent of NSMakeRange( 0, 11 ) or (NSRange){ 0, 11 }
@@ -221,7 +221,7 @@ _Motivation_: readability
 
 ### NSRange variables and literals in *for* *in* loops
 
-Variable or literal ranges can be used directly in *for-in* loops:
+You can use variable or literal ranges directly in *for-in* loops:
 
 ```objc
 for int i in myrange
@@ -235,7 +235,7 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 
 ### Underscores permitted in numeric literals
 
-Underscores can appear within numeric literals in order to improve readability. The underscores are ignored by the compiler, and do not modify the value in any way. They cannot be the first or last character of the literal. Some examples:
+For improved readability, underscores can appear within numeric literals. The compiler ignores the underscores, which do not modify the value in any way. Underscores cannot be the first or last character of the literal. Some examples:
 
 <div class="highlight">
 <pre><span class="kt">const</span> TimeInMilliseconds := <span class="mi">30_000</span>  <span class="c1">// 30 seconds</span>
@@ -272,7 +272,7 @@ Classes
 
 ### Method parameter type names are not enclosed in parentheses
 
-Method parameter types are not surrounded by parentheses. Instead, like their message sending counterparts, parameters are separated by commas.
+Do not enclose method parameter types in parentheses. Instead, separate them with commas, like their message-sending counterparts.
 
 <div class="highlight">
 <pre> <span class="nl">initWithBytes:</span> <span class="kt">const</span> <span class="kt">void</span><span class="kt">*</span> <span class="n">bytes</span><span class="p">,</span>
@@ -285,13 +285,15 @@ _Motivation_: readability
 
 ### Method parameters have default variable names
 
-If omitted, method argument variable names have defaults derived from their selector names. They are determined by the following rules, listed by most to least commonly encountered:
+If omitted, the defaults of method argument variable names are derived from their selector names. They're determined by the following rules, listed by most to least commonly encountered:
 
 * If the method or parameter name contains words separated by camel case, then the last word (scanning left to right), converted entirely to lowercase, is used. For example, method name "initWithString" results in variable name "string."
-* The first camel case word containing two consecutive uppercase characters encountered (scanning left to right) is used, along with all subsequent words; no character cases are modified. For example, method name "initWithUTF8String" results in variable name "UTF8String."
+
+* The first camel-case word encountered that contains two consecutive uppercase characters (scanning left to right) is used, along with all subsequent words, and no character cases are modified. For example, method name "initWithUTF8String" results in variable name "UTF8String."
 
 * If no uppercase characters are encountered, the entire method or parameter name is used. For example, parameter name "encoding" results in variable name "encoding."
-If the first character in the method or parameter name is uppercase, the entire name is used. For example, method name "CreateNewString" results in variable name "CreateNewString
+
+* If the first character in the method or parameter name is uppercase, the entire name is used. For example, method name "CreateNewString" results in variable name "CreateNewString"
 
 <div class="highlight">
 <pre> <span class="nl">initWithBytes:</span> <span class="kt">const</span> <span class="kt">void</span><span class="kt">*</span><span class="p">,</span>
@@ -304,7 +306,7 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 
 ### Method return type specified by trailing *return*, *void* by default if omitted
 
-To specify a return type, a comma followed by the *return* keyword and a type is used. Unlike Objective-C, if unspecified, there is no return value for the method (this does not affect Foundation, Cocoa, or any other legacy headers imported by the module).
+To specify a return type, use a comma followed by the *return* keyword and a type. Unlike Objective-C, if unspecified, there is no return value for the method. This does not affect Foundation, Cocoa, or any other legacy headers imported by the module.
 
 <div class="highlight">
 <pre> <span class="nl">initWithBytes:</span> <span class="kt">const</span> <span class="kt">void</span><span class="kt">*</span><span class="p">,</span>
@@ -333,11 +335,11 @@ _Motivation_: readability (via sane defaults)
 
 ### Optional parameters and default arguments
 
-Eero supports a shorthand notation for optional method parameters and default arguments. The Objective-C way of doing this — defining a set of methods, some of which omit parameters — is still possible and can be mixed freely with this notation.
+Eero supports a shorthand notation for optional method parameters and default arguments. The Objective-C way of doing this ‚Äî defining a set of methods, some of which omit parameters ‚Äî is still possible, and can be mixed freely with this notation.
 
 There are two distinct parts to the process: flagging the parameters in the interface/protocol as optional, and specifying default values in the implementation.
 
-For the interface, optional parameters are enclosed in square brackets (following a common technical documentation convention):
+For the interface, optional parameters are enclosed in square brackets, following a common technical documentation convention:
 
 <div class="highlight">
 <pre><span class="k">interface</span> <span class="n">MyClass</span> <span class="o">:</span> <span class="kt">Object</span>
@@ -361,9 +363,9 @@ For the implementation, the default values of the optional parameters are assign
 </pre>
 </div>
 
-An added advantage is that the user of the interface should not generally know (or care about) what the default value is; it is an implementation detail.
+An added advantage is that the user of the interface should not generally know (or care about) what the default value is; it's an implementation detail.
 
-Because of this separation of interface and implementation, and like properties’ *synthesize*, this convenience notation is not required; the individual methods can be constructed manually:
+Because of this separation of interface and implementation, and like properties‚Äô *synthesize*, this convenience notation is not required. The individual methods can be constructed manually, like so:
 
 <div class="highlight">
 <pre><span class="k">implementation</span> <span class="n">MyClass</span>
@@ -377,7 +379,7 @@ Because of this separation of interface and implementation, and like properties�
 
 The same holds for interfaces with discrete method declarations and corresponding implementations using the assignment notation. Thus even standard Objective-C interfaces and protocols can benefit.
 
-Optional parameters are restricted to the second and subsequent items. However, required and optional parameters may be alternated (thanks to named parameters, there are no C++-like restrictions in this regard):
+Optional parameters are restricted to the second and subsequent items. However, required and optional parameters may be alternated. (Thanks to named parameters, there are no C++-like restrictions in this regard.) For example:
 
 <div class="highlight">
 <pre><span class="k">interface</span> <span class="n">MyClass</span> <span class="o">:</span> <span class="kt">Object</span>
@@ -386,13 +388,13 @@ Optional parameters are restricted to the second and subsequent items. However, 
 </pre>
 </div>
 
-Like all other Eero features, this does not introduce any binary breaks. This is just syntactic sugar that generates simple boiler-plate methods “under the hood.”
+Like all other Eero features, this does not introduce any binary breaks. This is just syntactic sugar that generates simple boiler-plate methods ‚Äúunder the hood.‚Äù
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
 ### Default return expression
 
-A default return expression can be specified for a method definition by providing an '=' (equal) after the return type, followed by an expression:
+You can specify a default return expression for a method definition by providing an '=' (equal) after the return type, followed by an expression:
 
 <div class="highlight">
 <pre><span class="n">openFile</span><span class="o">:</span> <span class="kt">String</span><span class="o">,</span> <span class="n">withPermissions</span><span class="o">:</span> <span class="kt">String</span><span class="o">,</span> <span class="k">return</span> <span class="kt">FileHandle</span> <span class="o">=</span> <span class="n">nil</span>
@@ -403,7 +405,7 @@ A default return expression can be specified for a method definition by providin
 </pre>
 </div>
 
-If no *return* statement is encountered in the method body, the method will return the value of this expression. This also allows compact method definitions for a getter-like or stubbed methods:
+If no *return* statement is encountered in the method body, the method will return the value of this expression. This also allows compact method definitions for getter-like or stubbed methods:
 
 <div class="highlight">
 <pre><span class="k">interface</span> <span class="n">MyClass </span><span class="p">:</span> <span class="kt">Object</span>
@@ -415,9 +417,9 @@ If no *return* statement is encountered in the method body, the method will retu
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
-### No curly braces needed around class member variable declarations
+### No curly braces needed around member-variable declarations
 
-While still requiring placement at the beginning of an interface or implementation, member variables do not require surrounding curly braces:
+Member variables, while still requiring placement at the beginning of an interface or implementation, don't need to be surrounded by curly braces:
 
 <div class="highlight">
 <pre><span class="k">interface</span> <span class="n">MyClass</span> <span class="o">:</span> <span class="kt">Object</span>
@@ -434,7 +436,7 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 
 ### Declarations of properties of the same type can be grouped together
 
-A single property specification can be used with a group of declarations. They must follow any member variables.
+You can use a single property specification with a group of declarations. The declarations must follow any member variables.
 
 <div class="highlight">
 <pre><span class="k">interface</span> <span class="n">MyClass</span> <span class="o">:</span> <span class="kt">Object</span>
@@ -454,11 +456,11 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 Object operators
 ----------------
 
-Eero supports a limited set of common operators for Objective-C objects. All operands involved must be objects. The operators are in fact aliases for certain methods. However, the operators follow the same precedence rules as their primitive data type counterparts.
+Eero supports a limited set of common operators for Objective-C objects. All operands involved must be objects. The operators are, in fact, aliases for certain methods. However, the operators follow the same precedence rules as their primitive-data-type counterparts.
 
 ### Built-in equality and inequality comparison operators
 
-The comparison operator '==' (equals) and '!=' (not equal) for all objects map to the *isEqual* method (result negated for '!='). This replaces the low-level address comparison used in standard Objective-C for two objects. This allows valid comparisons of the form:
+For all objects, the comparison operators '==' (equals) and '!=' (not equal) map to the *isEqual* method. The result is negated for '!='. This replaces the low-level address comparison used in standard Objective-C for two objects. This allows valid comparisons of the form:
 
 <div class="highlight">
 <pre><span class="n">mystring</span> <span class="p">:</span><span class="o">=</span> <span class="n">MutableString</span> <span class="n">new</span>
@@ -469,13 +471,13 @@ The comparison operator '==' (equals) and '!=' (not equal) for all objects map t
 </pre>
 </div>
 
-Explicit address comparisons can still be performed by casting both operands to *void** types.
+You can still perform explicit address comparisons by casting both operands to *void** types.
 
 _Motivation_: readability, [WYSIWYG](http://en.wikipedia.org/wiki/Wysiwyg)
 
 ### Built-in '+' (binary version) and '<<' operators
 
-Objects of classes or protocols that respond to the *stringByAppendingString* method (mainly NSString and its subclasses) will be sent that message when the '+' (plus) binary operator is used:
+When the '+' binary operator is used, *stringByAppendingString* will be sent to instances of classes or protocols that respond to it (mainly NSString and its subclasses):
 
 ```python
 helloString := 'Hello'
@@ -484,7 +486,7 @@ worldString := 'World'
 helloWorldString := helloString + ', ' + worldString
 ```
 
-Objects of classes or protocols that respond to the *appendString* method (mainly NSMutableString) will be sent that message when the '<<' binary operator is used:
+When the '<<' binary operator is used, *appendString* will be sent to instances of classes or protocols that respond to it (mainly NSMutableString):
 
 ```python
 mystring := ''
@@ -514,7 +516,7 @@ _Motivation_: readability
 
 ### Array and dictionary subscript operators with integer and object indexes
 
-Eero supports the same array and dictionary object subscript operators ('[]') found in Objective-C. For platforms that support them, these operators acts as aliases for methods **IndexedSubscript*, **KeyedSubscript*, etc.. However, on systems with older versions of the Foundation library which are missing this family of methods, Eero will fall back to *objectAtIndex*, *objectForKey*, etc..
+Eero supports the same array and dictionary object subscript operators ('[]') found in Objective-C. For platforms that support them, these operators acts as aliases for methods **IndexedSubscript*, **KeyedSubscript*, etc.. However, on systems with older versions of the Foundation library that are missing this family of methods, Eero falls back to *objectAtIndex*, *objectForKey*, etc..
 
 _Motivation_: readability, backward compatibility
 
@@ -527,7 +529,7 @@ mystring := 'Hello, World'
 worldString := mystring[7 .. 11]
 ```
 
-Other object types indexed using '[NSRange]' will sent *subarrayWithRange* (found in NSArray and its subclasses). This allows concise array slices:
+Other object types indexed using '[NSRange]' will be sent *subarrayWithRange* (found in NSArray and its subclasses). This allows concise array slices:
 
 ```py3
 myarray := ['a', 'b', 'c', 'd', 'e', 'f']
@@ -540,7 +542,7 @@ _Motivation_: readability
 Special object casts (boxing and unboxing)
 ------------------------------------------
 
-**Note:** Although not directly related to these conversions, casting an object variable to a class (without the trailing “*”) simply casts the object to the target class type. This is in line with Eero’s general class name policy:
+**Note:** Although not directly related to these conversions, casting an object variable to a class (without the trailing ‚Äú*‚Äù) simply casts the object to the target class type. This is in line with Eero‚Äôs general class-name policy:
 
 ```c++
 mystring := (String) someObject  // same as "(String*) someObject"
@@ -548,7 +550,7 @@ mystring := (String) someObject  // same as "(String*) someObject"
 
 ### Converting primitive data types to objects (boxing)
 
-“Casting” a primitive data type to an Objective-C class results in the creation of an object of that type (boxing), implicitly using the appropriate method to do so. For example:
+‚ÄúCasting‚Äù a primitive data type to an Objective-C class results in the creation of an object of that type (boxing), implicitly using the appropriate method to do so. For example:
 
 <div class="highlight">
 <pre><span class="kt">unsigned</span> <span class="kt">int</span> <span class="n">age</span> <span class="o">=</span> <span class="mi">25</span>
@@ -572,13 +574,13 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 
 ### Converting objects to primitive data types (unboxing)
 
-“Casting” an Objective-C object to a primitive data type results in a value extraction (unboxing), implicitly using the appropriate method to do so:
+‚ÄúCasting‚Äù an Objective-C object to a primitive data type results in a value extraction (unboxing), implicitly using the appropriate method to do so:
 
 ```c++
 age := (unsigned int) ageAsNumberObject
 ```
 
-Methods *intValue*, *unsignedIntValue*, *doubleValue*, etc. are used, as determined by the cast type. These messages are sent to objects of any type, so any class that supports these methods can take advantage of them, not just *NSNumber* and its subclasses. For example, since *NSString* supports *floatValue*, this works:
+Methods *intValue*, *unsignedIntValue*, *doubleValue*, etc. are used, as determined by the cast type. These messages are sent to objects of any type, so any class that supports these methods (not just *NSNumber* and its subclasses) can take advantage of them. For example, since *NSString* supports *floatValue*, this works:
 
 
 <div class="highlight">
@@ -630,7 +632,7 @@ _Motivation_: readability
 
 ### Nested functions (*const* blocks)
 
-Constructions that look and act like nested functions, but are semantically *const* blocks, are supported. These can be defined in methods, functions, or other blocks, and the normal block closure rules apply. They can also be defined within *if*, *else*, *while*, *for*, etc. indented bodies. It is possible to call them directly, like a normal function, or pass them as block arguments.
+Eero supports constructions that look and act like nested functions but are semantically *const* blocks. These can be defined in methods, functions, or other blocks, and the normal block-closure rules apply. They can also be defined within *if*, *else*, *while*, *for*, etc. indented bodies. It is possible to call them directly, like a normal function, or pass them as block arguments.
 
 <div class="highlight">
 <pre><span class="k">implementation</span> <span class="kt">MyClass</span>
@@ -654,7 +656,7 @@ While being very similar in structure (and the same in performance) to the *swit
 
 ### No fall-through 
 
-Eero *case* statements do **not** fall through, and thus do not require break statements. The ':' (colon) following the *case* value is optional, but the newline and indented code block is not (the usual off-side rules apply). Furthermore, these blocks automatically form declaration scopes (allowing declarations and definitions local to these scopes).
+Eero *case* statements do **not** fall through, and thus do not require break statements. The ':' (colon) following the *case* value is optional, but the newline and indented code block is not. (The usual off-side rules apply.) Furthermore, these blocks automatically form declaration scopes, allowing declarations and definitions local to these scopes.
 
 ```javascript
 switch color
@@ -687,13 +689,13 @@ Cases can be grouped together as comma-separated lists of values:
 </pre>
 </div>
 
-These can be freely mixed with single and ranged (described in the next section) *case* values within the same *switch* statement.
+These can be freely mixed with single and ranged *case* values within the same *switch* statement.
 
 _Motivation_: safety, readability
 
-### Case value ranges
+### Case-value ranges
 
-A set of *case* values can be specified using an ellipsis between the first and last items in a consecutive range of values:
+You can specify a set of *case* values using an ellipsis between the first and last items in a consecutive range of values:
 
 <div class="highlight">
 <pre><span class="k">enum</span> <span class="n">Colors</span> <span class="p">{</span> <span class="n">RED</span><span class="p">,</span> <span class="n">ORANGE</span><span class="p">,</span> <span class="n">YELLOW</span><span class="p">,</span> <span class="n">GREEN</span><span class="p">,</span> <span class="n">BLUE</span><span class="p">,</span> <span class="n">INDIGO</span><span class="p">,</span> <span class="n">VIOLET</span> <span class="p">}</span>
@@ -713,8 +715,7 @@ _Motivation_: safety, readability
 Reserved symbols for future features
 ------------------------------------
 
-* The symbol *import* is an unused but reserved keyword, in anticipation of the *@import* feature which will likely be introduced by Apple in the future.
+* The symbol *import* is an unused but reserved keyword, in anticipation of the *@import* feature, which will likely be introduced by Apple in the future.
 
 * '=>' is an unused but reserved operator symbol.
-
 
