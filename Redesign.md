@@ -8,7 +8,7 @@ General code structure
 
 ### Optional semicolons
 
-Semicolons serve the same general purpose in Eero as they do in C/Objective-C. That is, they terminate and separate statements and declarations. However, in Eero, they're usually optional. As in Python and Ruby, statements generally end with newlines, but the parser will also handle unambiguous statement continuations onto subsequent lines. Dangling commas or arithmetic operators aren't a problem in Eero, and the parser handles other situations as well.
+Semicolons serve the same general purpose in Eero as they do in C/Objective-C. That is, they terminate and separate statements and declarations. However, with rare exception, they're optional in Eero. As in Python and Ruby, statements generally end with newlines, but the parser will also handle unambiguous statement continuations, such as dangling commas or arithmetic operators, onto subsequent lines. The parser handles other situations as well.
 
 _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_yourself)
 
@@ -31,7 +31,7 @@ _Motivation_: readability, [DRY](http://en.wikipedia.org/wiki/Don%27t_repeat_you
 
 ### Message passing without square brackets
 
-In Eero, you send messages to objects or classes (method calls) without using square brackets. Instead, you separate parameters using commas. Furthermore, you can group message-passing expressions with parentheses, just as you can any other expressions.
+In Eero, you send messages to objects or classes without using square brackets. As a result, you separate parameters using commas. Furthermore, you can group message-passing expressions with parentheses, just as you can any other expressions.
 
 ```objc
 id myarray = NSMutableArray new
@@ -56,7 +56,7 @@ _Motivation_: readability
 
 ### Logical and bitwise operators _and_, _or_, _not_, etc.
 
-Eero recognizes the alternative logical and bitwise operators introduced in C++. They're also available to standard C through the inclusion of header iso646.h, introduced to the C90 standard in 1995.
+Eero recognizes the alternative logical and bitwise operators introduced in C++. (They're also available to standard C through the inclusion of header iso646.h, introduced to the C90 standard in 1995.)
 
 ```python
 if ready and initialized
@@ -74,11 +74,11 @@ _Motivation_: safety
 Namespaces
 ----------
 
-Neither C nor Objective-C supports namespaces, instead relying on unique prefixes to prevent symbol collisions. Eero provides a backward-compatible way of obtaining some of the readability benefits of namespaces.
+Neither C nor Objective-C supports namespaces, relying on unique prefixes to prevent symbol collisions. Eero provides a backward-compatible way of obtaining some of the readability benefits of namespaces.
 
 ### Built-in symbol search on names with the "NS" prefix
 
-When looking to resolve symbol names, the Eero compiler first checks the name as-is, and if not found, tries again with the "NS" prefix. You can use, without this prefix, the types, functions, non-macro constants, and so on found throughout the Foundation and Cocoa frameworks. For example, anywhere a class name is used, you can use "String" instead of "NSString".
+When looking to resolve symbol names, the Eero compiler first checks the name as-is, and if not found, tries again with the "NS" prefix. This means you can use the types, functions, non-macro constants, and so on found throughout the Foundation and Cocoa frameworks without "NS". For example, anywhere a class name is used, you can use "String" instead of "NSString".
 
 <div class="highlight">
 <pre><span class="kt">id</span> <span class="n">mystring</span> <span class="o">=</span> <span class="kt">String</span> <span class="nl">stringWithUTF8String:</span> <span class="s">"Hello, World"</span>
@@ -89,7 +89,7 @@ _Motivation_: readability
 
 ### User-defined prefix namespaces
 
-Users can declare, in addition to the built-in "NS" prefix, their own prefixes to be applied to any scope (file, method, function, etc.). This is done through the *using* *prefix* declaration. For example, to find symbol names without providing an explicit "AB" prefix (from the AddressBook framework), use the following:
+In addition to the built-in "NS" prefix, users can declare their own prefixes to be applied to any scope (file, method, function, etc.). This is done through the *using* *prefix* declaration. For example, to find symbol names without providing an explicit "AB" prefix (from the AddressBook framework), use the following:
 
 <div class="highlight">
 <pre><span class="k">using</span> <span class="k">prefix</span> <span class="n">AB</span>
