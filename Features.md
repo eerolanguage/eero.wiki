@@ -1,37 +1,67 @@
-## Primary syntactic changes from Objective-C
 
-* Terminating semicolons are optional
-* Python-like indentation rules instead of curly braces
-* Parentheses around conditional constructs are optional
-* *\<object>* *\<selector>* and *\<class>* *\<selector>* used for basic message passing (no brackets)
-* NSString literals use single-quotes instead of @""
-* Simpler method declarations and definitions
-* Objects are always pointers (no asterisk after type-name needed for object variables)
-* Simpler message passing syntax
-* No @ needed for objc keywords and compiler directives
-* Message passing expressions can be grouped with parentheses, just like any other expressions
-* Concise message chaining via message passing operator (the colon)
+### General code structure
 
-## Other changes
+* Optional semicolons
+* Off-side rule (indentation indicates block scope)
+* Optional parentheses around conditions
+* Message passing without square brackets
 
-* No fall-through in switch cases
-* Comma-separated switch case lists
-* Switch case ranges (using an ellipsis)
-* C++ keyword logical operators *and*, *or*, *not*, etc.
-* Blocks (closures) support, including a compact form
+### Keywords
+
+* Objective-C keywords without '@'
+* Logical and bitwise operators _and_, _or_, _not_, etc.
 * The goto statement is illegal
+
+### Namespaces
+
+* Built-in symbol search on names with the "NS" prefix
+* User-defined prefix namespaces
+
+### Variables and literals
+
+* Object declarations are assumed to be pointers
+* Local type inference (with ":=" assignment operator)
+* No variable shadowing
+* NSString literals using single quotes
+* No '@' needed for array and dictionary literals
+* Mutable array and dictionary literals (when empty)
+* Selector and protocol literals
+* NSRange literals and expressions (using '..' or '…')
+* NSRange variables and literals in *for* *in* loops
 * Underscores permitted in numeric literals
-* ".." treated as "..."
+* Stricter *enum* type checking
 
-## New features
+### Classes
 
-* User-defined namespace-like prefixes for type names (with 'NS' prefix built in)
-* Terminating nil automatically inserted for method calls with variadic arguments
-* Operator overloading
-* A new operator for object instantiation and message passing with assignment: “:=”
-* Strict enumerated types (type safe; overloadable; iteration using *for-in* loops; with *first*, *last*, and *length* attributes; easy conversion to strings)
-* "[]" subscript operator for arrays, dictionaries, and KVC
-* C-style casts between primitive data types (numeric and C char strings) and Objective-C objects
-* Optional method parameters
-* Nested functions (treated as blocks)
-* Added syntactic support for NSRanges (*for-in* loops; literals using *first .. last*; *object[range]* operator)
+* Method parameter type names are not enclosed in parentheses
+* Method parameters have default variable names
+* Method return type specified by trailing *return*, *void* by default if omitted
+* Methods are instance methods by default
+* Optional method parameters and default arguments
+* Default return expressions for methods
+* No curly braces needed around member-variable declarations
+* Declarations of properties of the same type can be grouped together
+
+### Object operators
+
+* Built-in equality and inequality comparison operators
+* Built-in '+' (binary version) and '<<' string concatenation operators
+* User-definable binary operators for all objects
+* Array and dictionary subscript operators with integer and object indexes
+* Object subscript operators with NSRange indexes
+
+### Special object casts (boxing and unboxing)
+
+* Converting primitive data types to objects (boxing)
+* Converting objects to primitive data types (unboxing)
+
+### Blocks enhancements
+
+* Compact blocks
+* Nested functions (*const* blocks)
+
+### The *switch* statement
+
+* No fall-through
+* Comma-separated lists of cases
+* Case-value ranges
