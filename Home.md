@@ -8,5 +8,5 @@ Eero is currently [**beta**](https://github.com/eerolanguage/eero/issues/milesto
  * [Current feature list](/eerolanguage/eero/wiki/Features)
  * [Building the Eero version of llvm/clang](/eerolanguage/eero/wiki/Building)
  * [Using the Eero clang compiler](/eerolanguage/eero/wiki/Compiling)
- * [Tool support (Xcode)](/eerolanguage/eero/wiki/Tools)
- * [Code examples](/eerolanguage/eero/wiki/CodeExamples)
+ * [Tool support (Xcode)](https://github.com/eerolanguage/eero/tree/master/xcodesupport/Xcode4)
+ * Code examples (coming soon)
