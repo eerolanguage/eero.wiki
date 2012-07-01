@@ -1,4 +1,4 @@
-Please see  http://eerolanguage.org for an introduction, history, and community pages.
+Please see  http://eerolanguage.org for an introduction, documentation, and contact information.
 
 In addition to source code access and issue tracking, here you will find technical info on Eero and supporting tools.
 
