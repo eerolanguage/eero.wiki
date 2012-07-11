@@ -1,4 +1,3 @@
-
 ### General code structure
 
 * Optional semicolons
@@ -46,7 +45,7 @@
 
 * Built-in equality and inequality comparison operators
 * Built-in '+' (binary version) and '<<' string concatenation operators
-* User-definable binary operators for all objects
+* User-definable binary operators for all objects (effectively, operator overloading)
 * Array and dictionary subscript operators with integer and object indexes
 * Object subscript operators with NSRange indexes
 
