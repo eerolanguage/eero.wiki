@@ -67,6 +67,6 @@
 
 ### The preprocessor
 
-* Direct *#import/#include* of Eero and legacy (Objective-C and C) headers
+* Direct *#import* of Eero and legacy (Objective-C and C) headers
 
 
