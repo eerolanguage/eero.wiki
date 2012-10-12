@@ -25,6 +25,6 @@ $ {eero-bin-location}/clang -x eero -eero-to-objc myeeroheader.h -o myobjcheader
 
  * There is currently no code beautifier built in, so the translator will attempt to preserve indentation and symbol placement. This will likely result in code that is not optimally "pretty" (especially w.r.t. curly braces), so running the output through a source code beautification tool is recommended. 
 
- * Some macros (particularly function-like macros) can confuse the translator. Work is being done to address this.
+ * Some macros can confuse the translator. Work is being done to address this.
 
  * This feature is considered beta-level, so bugs are likely. Please report any found in the [issues tool.](https://github.com/eerolanguage/eero/issues?direction=desc&sort=created&state=open)
