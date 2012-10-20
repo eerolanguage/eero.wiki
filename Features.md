@@ -32,6 +32,7 @@
 
 ### Classes
 
+* Default superclass is NSObject
 * Method parameter type names are not enclosed in parentheses
 * Method parameters have default variable names
 * Method return type specified by trailing *return*, *void* by default if omitted
@@ -68,5 +69,4 @@
 ### The preprocessor
 
 * Direct *#import* of Eero and legacy (Objective-C and C) headers
-
 
