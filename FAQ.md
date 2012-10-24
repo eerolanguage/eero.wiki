@@ -8,7 +8,7 @@
 
 **Q) Is Eero implemented using some sort of pre-compiler or translator?**
 
-**A) No.** Eero is implemented with a fork of the [LLVM/Clang](http://llvm.org) compiler. It thus generates binaries directly, and can be used with all LLVM/Clang tools, including source-level debugging, static analysis, etc.. 
+**A) No.** Eero is implemented with a fork of the [LLVM/Clang](http://llvm.org) compiler. It thus generates binaries directly, and can be used with all LLVM/Clang tools, including source-level debugging (gdb, lldb, and Xcode), static analysis, etc..
 
 However, there is a way to automatically convert Eero source files to standard Objective-C -- see [Eero to Objective-C translation (source-to-source).](/eerolanguage/eero/wiki/Translator)
 
