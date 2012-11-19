@@ -12,11 +12,11 @@ The intent is to provide support for existing C++ APIs/libraries, not to create 
 
 **Declaring/defining new C++ classes within Eero source files**
 
-C++ class declarations are best kept in separate headers and pulled into Eero source files via the compatibility variants of #import/#include -- see [Direct #import of Eero and legacy (Objective-C and C/C++) headers](http://eerolanguage.org/documentation/index.html#importsincludes). However, declaring or defining C++ classes within Eero source files is supported, with the following restrictions: 
+C++ class declarations are best kept in separate headers and pulled into Eero source files via the compatibility variants of #import/#include -- see [Direct #import of Eero and legacy (Objective-C and C/C++) headers](http://eerolanguage.org/documentation/index.html#importsincludes). However, you can declare or define C++ classes within Eero source files, with the following restrictions: 
 
  * C++ class member functions cannot have inline definitions; they must be defined outside of the declarations.
 
- * There is a keyword conflict when using *class* for forward declarations. C++ classes can still be forward declared using the *struct* keyword, since there are no semantic differences between it and C++'s *class*. 
+ * There is a keyword conflict when using *class* for forward declarations, but you can still forward declare C++ classes using the *struct* keyword, since there are no semantic differences between it and C++'s *class*. 
 
 **C++ lambdas**
 
