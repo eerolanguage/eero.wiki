@@ -22,7 +22,7 @@ However, there is a way to automatically convert Eero source files to standard O
 
 **Q) Can I mix C++ code with Eero?**
 
-**A) No,** not at this time. However, you can wrap C++ objects using standard C/Objective-C so they can be accessed from Eero source files. There has been an ongoing investigation of a "lightweight" way to use C++ objects directly in Eero, but no solutions have been adopted yet.
+**A) Yes,** with just a few minor restrictions. Please see [C++ support](/eerolanguage/eero/wiki/CPlusPlus).
 
 ***
 
