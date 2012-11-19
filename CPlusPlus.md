@@ -12,7 +12,7 @@ The intent is to provide support for existing C++ APIs/libraries, not to create 
 
 **Declaring/defining new C++ classes within Eero source files**
 
-C++ class declarations are best kept in separate headers and pulled into Eero source files via the compatibility variants of #import/#include -- see [Direct #import of Eero and legacy (Objective-C and C/C++) headers](http://eerolanguage.org/documentation/index.html#importsincludes). However, you can declare or define C++ classes within Eero source files, with the following restrictions: 
+C++ class declarations are best kept in separate headers and pulled into Eero source files via the compatibility variants of #import/#include &mdash; see [Direct #import of Eero and legacy (Objective-C and C/C++) headers](http://eerolanguage.org/documentation/index.html#importsincludes). However, you can declare or define C++ classes within Eero source files, with the following restrictions: 
 
  * C++ class member functions cannot have inline definitions; they must be defined outside of the declarations.
 
@@ -20,7 +20,7 @@ C++ class declarations are best kept in separate headers and pulled into Eero so
 
 **C++ lambdas**
 
-C++'s lambda syntax is not supported. However, as is the case with standard Objective-C++, blocks can be used as direct substitutes since the compiler implicitly converts them to lambdas:
+C++'s lambda syntax is not supported. However, you can simply use blocks instead, since the compiler implicitly converts them to lambdas:
 ```c++
 std::vector<int> v
 ...
