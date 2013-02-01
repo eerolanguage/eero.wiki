@@ -3,7 +3,7 @@
 By default (and like Objective-C), Eero supports direct calls to C functions, allowing full access to existing C APIs and libraries. 
 
 The latest version of Eero also supports direct C++ interoperability, enabled through a special pragma:
-```c++
+```dylan
 #pragma eero "C++"
 ```
 This should appear before any code or #import/#include statements. (After comments is ok).
@@ -51,3 +51,18 @@ catch ... // handle exceptions of any sort not caught previously
 ```
 
 <super>*</super> Requires appropriate runtime, which includes (but is not necessarily limited to) iOS and 64-bit OS X.
+
+
+**C++11 range-based *for* loops**
+
+These are supported whenever the C++ pragma is in effect (and no C++11 compiler warning will be issued). There is one syntactic difference, however; the *in* keyword is used instead of the colon between the loop variable declaration and the range object expression:
+
+```dart
+std::vector<int> v
+...
+for int i in v
+  Log( 'Vector item: %d', i ) 
+```
+
+The compiler knows when the *in* is followed by an Objective-C object, NSRange, C++ range, or C-array, and produces the appropriate results. Thus this feature is supported without introducing yet another *for* loop syntax.
+
