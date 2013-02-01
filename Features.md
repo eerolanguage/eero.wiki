@@ -41,6 +41,7 @@
 * Default return expressions for methods
 * No curly braces needed around member-variable declarations
 * Declarations of properties of the same type can be grouped together
+* Method *instancetype* parameters
 
 ### Object operators
 
@@ -66,7 +67,9 @@
 * Comma-separated lists of cases
 * Case-value ranges
 
+### Loop enhancements
+ * *for-in* loop indexing
+
 ### The preprocessor
 
 * Direct *#import* of Eero and legacy (Objective-C and C) headers
-
