@@ -23,7 +23,7 @@ $ {eero-bin-location}/clang -x eero -eero-to-objc myeeroheader.h -o myobjcheader
 
 ### Limitations
 
- * There is currently no code beautifier built in, so the translator will attempt to preserve indentation and symbol placement. This will likely result in code that is not optimally "pretty" (especially w.r.t. curly braces), so running the output through a source code beautification tool is recommended. 
+ * There is currently no code beautifier built in, so the translator will attempt to preserve indentation and symbol placement. This will likely result in code that is not optimally "pretty" (especially w.r.t. curly braces), so running the output through a source code beautification tool is recommended. [clang-format](http://clang.llvm.org/docs/ClangFormat.html) is included with all recent Eero builds.
 
  * Some macros can confuse the translator. Work is being done to address this.
 
