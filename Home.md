@@ -3,6 +3,7 @@ Please see  http://eerolanguage.org for an introduction, documentation, and cont
 In addition to source code access and issue tracking, here you will find technical info on Eero and supporting tools.
 
 ### Topics
+ * [Pre-built Eero binaries](http://downloads.eerolanguage.org)
  * [Building the Eero version of llvm/clang](/eerolanguage/eero/wiki/Building)
  * [Using the Eero clang compiler](/eerolanguage/eero/wiki/Compiling)
  * [C++ support](/eerolanguage/eero/wiki/CPlusPlus)
