@@ -12,5 +12,11 @@ Once this is done, you can do builds and source-level debugging with eero source
 
 The plugin does not enable syntax highlighting/coloring. You can add basic keyword-based highlighting by running the [eero_colors_xcode.sh](https://github.com/eerolanguage/eero/tree/master/xcodesupport/Xcode4/Colorizer) script (thanks to the Google Go project for [their script](http://golang.org/misc/xcode/4/go.xclangspec)). Before running it, make sure the desired installation of Xcode is selected for the system using OS X's [xcode-select](http://developer.apple.com/library/mac/#documentation/Darwin/Reference/ManPages/man1/xcode-select.1.html) command.
 
+### Static analyzer
 
+The plugin also doesn't automatically enable the static analyzer to recognize eero source code. However, this is easy to do using a script from the LLVM project. Start by downloading the binary files located on their [Clang Static Analyzer](http://clang-analyzer.llvm.org) page. Then, follow the instructions from their [Running the analyzer within Xcode](http://clang-analyzer.llvm.org/xcode.html) page to point to your installed eero compiler &mdash; usually `/usr/local/eerolanguage/bin/clang`. As was the case with the colorizer, make sure the right Xcode version is selected using [xcode-select](http://developer.apple.com/library/mac/#documentation/Darwin/Reference/ManPages/man1/xcode-select.1.html).
+
+`$ sudo set-xcode-analyzer --use-checker-build=/usr/local/eerolanguage/bin/clang`
+
+Note that the eero version of the clang compiler is based on the latest open source clang builds, so using it for static analysis has the advantages (and disadvantages) described in the "Why try open source builds?" section of the page.
 
