@@ -20,3 +20,9 @@ The plugin also doesn't automatically enable the static analyzer to recognize ee
 
 Note that the eero version of the clang compiler is based on the latest open source clang builds, so using it for static analysis has the advantages (and disadvantages) described in the "Why try open source builds?" section of the page.
 
+### Limitations
+
+* Syntax coloring is limited to lexical (keyword-based) parsing. Semantic recognition of types, functions, etc., is not supported.
+* Autocompletion is not fully supported. Xcode will autocomplete certain identifiers, but there isn't full recognition of classes and their methods.
+* "Live issues" (on-the-fly compiling) is not currently supported.
+
