@@ -8,3 +8,9 @@ To install the plugin, simply copy the bundle to `~/Library/Application Support/
 
 Once this is done, you can do builds and source-level debugging with eero source files for Mac and iOS applications (simulator and device).
 
+### Syntax highlighter
+
+The plugin does not enable syntax highlighting/coloring. You can add basic keyword-based highlighting by running the [eero_colors_xcode.sh](https://github.com/eerolanguage/eero/tree/master/xcodesupport/Xcode4/Colorizer) script (thanks to the Google Go project for [their script](http://golang.org/misc/xcode/4/go.xclangspec)). Before running it, make sure the desired installation of Xcode is selected for the system using OS X's [xcode-select](http://developer.apple.com/library/mac/#documentation/Darwin/Reference/ManPages/man1/xcode-select.1.html) command.
+
+
+
