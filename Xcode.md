@@ -1,6 +1,6 @@
 With a few limitations, Eero can be integrated with Xcode.
 
-The [Xcode 4+ plugin](https://github.com/eerolanguage/eero/tree/master/xcodesupport/Xcode4) adds support for Eero's custom clang compiler, making it selectable in the project build settings. It assumes the compiler is installed at `/usr/local/eerolanguage/`. If you've installed it somewhere else, you can change it to a different location by modifying the ExecPath in file `Eero 1.0.xcspec`.
+The [Xcode 4+ plugin](https://github.com/eerolanguage/eero/tree/master/xcodesupport/Xcode4+) adds support for Eero's custom clang compiler, making it selectable in the project build settings. It assumes the compiler is installed at `/usr/local/eerolanguage/`. If you've installed it somewhere else, you can change it to a different location by modifying the ExecPath in file `Eero.xcspec`.
 
 If you are building the eero clang compiler yourself (instead of using the [pre-built binaries](http://downloads.eerolanguage.org)), make sure to use the --prefix option when configuring the build. 
 
