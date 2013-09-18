@@ -10,4 +10,5 @@ Thanks to a fork of the [SublimeClang](/eerolanguage/SublimeClang) project, ther
 
 Please see the instructions found in the repo's [README](/eerolanguage/SublimeClang/blob/master/README.md). Additionally, be sure to use a release build (not debug) of Eero's version of libclang.dylib. The debug version is too slow to work properly with the plugin. The pre-built binaries found at [downloads.eerolanguage.org](http://downloads.eerolanguage.org) are always from release (not debug) builds.
 
+![clip](https://raw.github.com/eerolanguage/eero/master/sublimetext/screenshots/autocomplete.gif)
 
