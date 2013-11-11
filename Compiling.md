@@ -2,5 +2,3 @@ Eero's version of the clang (LLVM) compiler works just like the regular version,
 
 Full details on using the LLVM clang compiler is provided by that project on their [Clang Compiler User’s Manual](http://clang.llvm.org/docs/UsersManual.html) page.
 
-###Xcode
-Eero can be used with Xcode for building, debugging, static analysis, etc.. Please see the [[Xcode]] section for more details.
