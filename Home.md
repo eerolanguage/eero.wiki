@@ -5,7 +5,7 @@ In addition to source code access and issue tracking, here you will find technic
 ### Topics
  * [Pre-built Eero binaries](http://downloads.eerolanguage.org)
  * [Building the Eero version of llvm/clang](/eerolanguage/eero/wiki/Building)
- * [Using the Eero clang compiler](/eerolanguage/eero/wiki/Compiling)
+ * [Using the Eero clang compiler from the command line](/eerolanguage/eero/wiki/Compiling)
  * [C++ support](/eerolanguage/eero/wiki/CPlusPlus)
  * [[Xcode]]
  * [[SublimeText]]
