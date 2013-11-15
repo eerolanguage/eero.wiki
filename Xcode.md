@@ -13,6 +13,8 @@ Semantic recognition of non-built-in types, functions, etc., is not supported ye
 
 * "Jump to definition" is not currently supported.
 
+* Autocompletion within header files is not currently supported.
+
 These features are under investigation, so please stay tuned. Or better yet, feel free to [contribute these
 capabilities yourself!](https://github.com/eerolanguage/eero/tree/master/xcodesupport/Xcode5/Eero%20Xcode%20Plugin/Eero%20Xcode%20Plugin)
 
