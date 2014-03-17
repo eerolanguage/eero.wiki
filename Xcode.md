@@ -1,7 +1,8 @@
-With a few limitations, Eero can be integrated with __Xcode 5 on Mavericks__.
+With a few limitations, Eero can be integrated with __Xcode 5.1 on Mavericks__.
 
-The [Eero Support for Xcode](http://downloads.eerolanguage.org/easy%20installer/) 
-plugin supports building, source-level debugging, static analysis, syntax coloring, autocompletion, and basic jump-to-definition. All target types are supported, including OS X and iOS (simulator and device).
+The easiest way to install and update Eero Xcode support is through [Alcatraz](http://alcatraz.io/). This method is highly recommended! If you don't want to use Alcatraz and want a standalone installer, you can find all recent versions [here.](http://downloads.eerolanguage.org/easy%20installer/)
+
+The plugin supports building, source-level debugging, static analysis, syntax coloring, autocompletion, and basic jump-to-definition. Almost all target types are supported, including OS X and iOS (simulator and device). The one (current) exception is arm64; this is pending Apple's release of the appropriate source code into the open source version of [clang](http://clang.llvm.org/).
 
 ### Limitations
 
